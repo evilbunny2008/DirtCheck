@@ -12,8 +12,8 @@ android {
         applicationId = "com.odiousapps.dirtcheck"
         minSdk = 29
         targetSdk = 37
-        versionCode = 2
-        versionName = "0.0.2"
+        versionCode = 3
+        versionName = "0.0.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -21,8 +21,11 @@ android {
     buildTypes {
         release {
             optimization {
+                // Optimise the whole app as one unit. Limiting R8 to androidx/kotlin/kotlinx with
+                // packageScope moved part of Kotlin's CollectionsKt facade to another package while
+                // its package-private parent stayed behind, so 0.0.2 crashed on every start
+                // (IllegalAccessError in ProcessLifecycleInitializer).
                 enable = true
-                packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
             }
         }
     }
