@@ -37,6 +37,8 @@ build/
 .cxx
 *.apk
 *.aab
+# Signed release output from Android Studio (bundle, APK, mapping)
+/app/release/
 
 # Machine-specific: SDK path and signing details must never be committed
 local.properties

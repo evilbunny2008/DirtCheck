@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.0.3
+
+- Fix a crash on every start in the Play release (0.0.2), caused by how R8 shrank the app.
+
 ## 0.0.2
 
 - Every plant in `library/plants.json` now lists all its ranges (moisture, EC, N, P, K, salinity,
