@@ -28,6 +28,9 @@ import java.io.File
  *   "aliases": ["curcuma"],    other names to search by
  *   "targets": { "ec": [400, 1500], "salinity": [null, 300] }   exact ranges that override the class
  * }
+ *
+ * Built-in plants in library/plants.json give every range in "targets" (all but ph and
+ * temperature, which have their own fields), so their classes only label them.
  */
 object CustomPlants {
 

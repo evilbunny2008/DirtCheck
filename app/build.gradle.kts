@@ -12,8 +12,8 @@ android {
         applicationId = "com.odiousapps.dirtcheck"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "0.0.1"
+        versionCode = 2
+        versionName = "0.0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -50,4 +50,10 @@ dependencies {
     testImplementation(libs.org.json)  // real org.json for JVM unit tests
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+}
+
+// The unit tests read ../library/plants.json directly, so tell Gradle: otherwise a change to the
+// library alone leaves the tests "up to date" and they don't run again.
+tasks.withType<Test>().configureEach {
+    inputs.dir(rootProject.file("library")).withPathSensitivity(PathSensitivity.RELATIVE)
 }

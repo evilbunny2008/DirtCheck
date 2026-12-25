@@ -103,11 +103,13 @@ Menu (⋮):
 
 ### About the numbers
 
-- pH and soil temperature ranges are set for each plant individually.
-- Moisture, EC, N/P/K, salinity and TDS come from each plant's class: how wet it likes the soil,
-  how heavily it feeds, how well it copes with salt, and whether it's phosphorus-sensitive like
-  many Australian natives. Published per-plant figures for these vary widely between sources and
-  soils, so treat the library as a starting point and adjust it to your own soil test.
+- Every plant's ranges are written out in `library/plants.json`, so each one can be tuned on its
+  own. pH and soil temperature are set for each plant individually.
+- Moisture, EC, N/P/K, salinity and TDS started from each plant's class: how wet it likes the
+  soil, how heavily it feeds, how well it copes with salt, and whether it's phosphorus-sensitive
+  like many Australian natives, so plants in the same class still share the same numbers.
+  Published per-plant figures for these vary widely between sources and soils, so treat the
+  library as a starting point and adjust it to your own soil test.
 - Cheap probes **estimate** N, P and K from conductivity rather than measuring them. Use those
   readings for trends, not as lab results. In the same way, salinity and TDS are worked out
   from EC.
@@ -142,8 +144,11 @@ build packs into the app, so it works offline. To add or correct a plant, edit t
 rebuild. The unit tests load the file and check every entry: a mistake fails
 `./gradlew testDebugUnitTest` with the plant's name, rather than the plant quietly going missing.
 
-Entries use the same format as plants added over adb (see the table below). Keep only
-`plants.json` in the `library` folder, because everything in it is packed into the app.
+Entries use the same format as plants added over adb (see the table below). Every built-in plant
+spells out all its ranges: `ph` and `temp`, plus `moisture`, `ec`, `n`, `p`, `k`, `salinity` and
+`tds` in `targets`, and the tests check that none are missing. Its `water`, `feed` and `salt`
+classes then only label it in the library. Keep only `plants.json` in the `library` folder,
+because everything in it is packed into the app.
 
 ### Updating the library on a phone between versions
 
@@ -220,7 +225,7 @@ Example entry:
 | `germ` | Optional germination soil temperature, used for the Seedling stage |
 | `dryOff` | Optional: lowers the moisture target in the last stage |
 | `aliases` | Optional other names for searching |
-| `targets` | Optional exact ranges per reading (`moisture`, `temperature`, `ec`, `ph`, `n`, `p`, `k`, `salinity`, `tds`) that override the class values. Use `null` for no limit. |
+| `targets` | Exact ranges per reading (`moisture`, `temperature`, `ec`, `ph`, `n`, `p`, `k`, `salinity`, `tds`) that override the class values. Use `null` for no limit. Optional for your own plants; built-in plants list all except `ph` and `temperature`. |
 
 Bad entries are rejected with a clear message and aren't saved. New plants appear the next time
 the library is opened. The app only accepts these commands from senders holding
