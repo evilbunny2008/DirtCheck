@@ -40,7 +40,7 @@ class ProfileEditActivity : AppCompatActivity() {
         index = intent.getIntExtra(EXTRA_INDEX, -1)
         original = store.profiles.getOrNull(index) ?: Profile("My plants")
         baseTargets = original.targets.toMutableMap()
-        stages = original.stages.map { Stage(it.name, it.targets.toMutableMap()) }.toMutableList()
+        stages = original.stages.map { (name, targets) -> Stage(name, targets.toMutableMap()) }.toMutableList()
         editing = original.activeStage.coerceIn(0, maxOf(0, stages.lastIndex))
         title = if (index < 0) "New profile" else "Edit targets"
 
