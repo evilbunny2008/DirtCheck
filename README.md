@@ -29,6 +29,28 @@ target ranges, for each plant and each growth stage.
 - **Works with different probes:** register map, scaling, signed values and per-reading
   calibration (multiplier and offset) are all editable, with presets for the common layouts.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/main.png" width="250" alt="Main screen with reading tiles"><br>Readings against your targets</td>
+    <td align="center"><img src="docs/screenshots/stages.png" width="250" alt="Growth stage dropdown"><br>Plant and growth stage</td>
+    <td align="center"><img src="docs/screenshots/targets.png" width="250" alt="Target editor"><br>Editing targets per stage</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/library.png" width="250" alt="Plant library"><br>Plant library</td>
+    <td align="center"><img src="docs/screenshots/plant.png" width="250" alt="Plant details"><br>A plant's ranges and stages</td>
+    <td align="center"><img src="docs/screenshots/backups.png" width="250" alt="Backups screen"><br>Automatic backups</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/probe.png" width="250" alt="Probe settings"><br>Probe settings and calibration</td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
+The probe was out of the soil for these, so most readings show zero.
+
 ## Hardware
 
 Most "8-in-1" soil probes are RS485 Modbus RTU sensors sold with a USB-to-RS485 adapter.
