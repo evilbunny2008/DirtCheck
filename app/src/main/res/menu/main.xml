@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/plant_library" android:title="@string/plant_library" />
+    <item android:id="@+id/new_profile" android:title="@string/new_profile" />
+    <item android:id="@+id/delete_profile" android:title="@string/delete_profile" />
+    <item android:id="@+id/probe_settings" android:title="@string/probe_settings" />
+    <item android:id="@+id/find_probe" android:title="@string/find_probe" />
+</menu>

@@ -1,0 +1,110 @@
+package com.odiousapps.dirtcheck
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class PlantLibraryTest {
+    private val allKeys = Presets.generic8in1().map { it.key }.toSet()
+
+    @Test
+    fun everyPlantHasSaneTargetsForEveryReading() {
+        for (plant in PlantLibrary.plants) {
+            val t = plant.targets()
+            assertEquals("${plant.name} covers every reading", allKeys, t.keys)
+            for ((key, target) in t) {
+                if (target.min != null && target.max != null) {
+                    assertTrue("${plant.name} $key min <= max", target.min!! <= target.max!!)
+                }
+            }
+            assertTrue("${plant.name} pH plausible", plant.ph.first >= 4.0 && plant.ph.second <= 8.5)
+            assertTrue("${plant.name} category known", plant.category in PlantLibrary.categories)
+        }
+    }
+
+    @Test
+    fun namesAreUnique() {
+        val names = PlantLibrary.plants.map { it.name }
+        assertEquals(names.size, names.toSet().size)
+    }
+}
+
+class GrowthStageTest {
+    private fun plant(name: String) = PlantLibrary.plants.first { it.name == name }
+
+    @Test
+    fun stagedPlantsHaveFourSaneStages() {
+        val staged = PlantLibrary.plants.filter { it.stages != null }
+        assertTrue(staged.size >= 15)
+        for (plant in staged) {
+            val stages = plant.stageTargets()
+            assertEquals(plant.name, 4, stages.size)
+            for (stage in stages) for ((key, t) in stage.targets) {
+                if (t.min != null && t.max != null) assertTrue("${plant.name} ${stage.name} $key", t.min!! <= t.max!!)
+            }
+        }
+    }
+
+    @Test
+    fun tomatoStagesShiftTheRightWay() {
+        val s = plant("Tomato").stageTargets().associateBy { it.name }
+        assertEquals(Target(20.0, 30.0), s.getValue("Seedling").targets["temperature"])
+        val growN = s.getValue("Growing").targets.getValue("n").max!!
+        val fruitN = s.getValue("Flowering & fruiting").targets.getValue("n").max!!
+        assertTrue("less N when fruiting", fruitN < growN)
+        val growK = s.getValue("Growing").targets.getValue("k").max!!
+        val fruitK = s.getValue("Flowering & fruiting").targets.getValue("k").max!!
+        assertTrue("more K when fruiting", fruitK > growK)
+        assertTrue("seedlings want lower EC",
+            s.getValue("Seedling").targets.getValue("ec").max!! < s.getValue("Growing").targets.getValue("ec").max!!)
+    }
+
+    @Test
+    fun onionsDryOffButTomatoesDoNot() {
+        val onion = plant("Onion").stageTargets().associateBy { it.name }
+        assertTrue(onion.getValue("Maturing").targets.getValue("moisture").max!! <
+            onion.getValue("Leaf growth").targets.getValue("moisture").max!!)
+        val tomato = plant("Tomato").stageTargets().associateBy { it.name }
+        assertEquals(tomato.getValue("Growing").targets["moisture"]!!.max, tomato.getValue("Ripening").targets["moisture"]!!.max)
+    }
+
+    @Test
+    fun profilesWithoutStagesStillLoad() {
+        val old = org.json.JSONObject("""{"name":"Old","notes":"","targets":{"ph":{"min":6,"max":7}}}""")
+        val p = Profile.fromJson(old)
+        assertTrue(!p.hasStages)
+        assertEquals(Target(6.0, 7.0), p.currentTargets()["ph"])
+    }
+}
+
+class LibrarySearchTest {
+    private fun search(q: String) = PlantLibrary.plants.filter { PlantLibrary.matches(it, q) }.map { it.name }
+
+    @Test
+    fun findsMisspellingsAndOtherNames() {
+        assertTrue(search("Corriander").contains("Coriander"))
+        assertTrue(search("coriandr").contains("Coriander"))
+        assertTrue(search("cilantro").contains("Coriander"))
+        assertTrue(search("brocoli").contains("Broccoli"))
+        assertTrue(search("capsicun").contains("Capsicum"))
+        assertTrue(search("shallots").contains("Spring onion (scallion)"))
+        assertTrue(search("chard").contains("Silverbeet"))
+        assertTrue(search("natives").contains("Grevillea"))
+        assertTrue(search("garlic chives").contains("Garlic chives"))
+        assertTrue(search("mulberries").contains("Mulberry"))
+        assertTrue(search("bay").contains("Bay tree"))
+        assertTrue(search("ginger").contains("Ginger"))
+        assertTrue(search("bay laurel").contains("Bay tree"))
+        assertTrue(search("mullberry").contains("Mulberry"))
+        assertTrue(search("chinese chives").contains("Garlic chives"))
+        assertTrue(search("chives").containsAll(listOf("Chives", "Garlic chives")))
+    }
+
+    @Test
+    fun doesNotMatchEverything() {
+        val r = search("tomato")
+        assertTrue(r.contains("Tomato"))
+        assertTrue("tomato search stays focused: $r", r.size <= 3)
+        assertEquals(PlantLibrary.plants.size, search("").size)
+    }
+}
