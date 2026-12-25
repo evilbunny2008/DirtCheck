@@ -187,13 +187,17 @@ object Presets {
 
 /** Persists everything as JSON in SharedPreferences. */
 class Store(context: Context) {
+    private val app = context.applicationContext
     private val prefs = context.getSharedPreferences("dirtcheck", Context.MODE_PRIVATE)
 
     var config: ProbeConfig
         get() = prefs.getString("config", null)?.let {
             runCatching { ProbeConfig.fromJson(JSONObject(it)) }.getOrNull()
         } ?: ProbeConfig()
-        set(v) = prefs.edit().putString("config", v.toJson().toString()).apply()
+        set(v) {
+            prefs.edit().putString("config", v.toJson().toString()).apply()
+            AutoBackup.changed(app)
+        }
 
     var profiles: MutableList<Profile>
         get() = prefs.getString("profiles", null)?.let { s ->
@@ -202,13 +206,17 @@ class Store(context: Context) {
                 MutableList(a.length()) { Profile.fromJson(a.getJSONObject(it)) }
             }.getOrNull()
         } ?: Presets.defaultProfiles()
-        set(v) = prefs.edit().putString("profiles", JSONArray().apply { v.forEach { put(it.toJson()) } }.toString()).apply()
+        set(v) {
+            prefs.edit().putString("profiles", JSONArray().apply { v.forEach { put(it.toJson()) } }.toString()).apply()
+            AutoBackup.changed(app)
+        }
 
+    /** Which plant and stage are showing. Saved in backups, but changing it doesn't start one. */
     var activeProfile: Int
         get() = prefs.getInt("activeProfile", 0)
         set(v) = prefs.edit().putInt("activeProfile", v).apply()
 
-    /** VID:PID of the adapter last connected, so auto-connect picks it first. */
+    /** VID:PID of the adapter last connected, so auto-connect picks it first. Not backed up. */
     var lastDevice: String?
         get() = prefs.getString("lastDevice", null)
         set(v) = prefs.edit().putString("lastDevice", v).apply()
@@ -216,4 +224,29 @@ class Store(context: Context) {
     var autoRefreshSeconds: Int
         get() = prefs.getInt("autoRefresh", 0)
         set(v) = prefs.edit().putInt("autoRefresh", v).apply()
+
+    // Backups. None of these go into a backup themselves.
+
+    /** The folder the user picked for backups (a document tree URI). */
+    var backupFolder: String?
+        get() = prefs.getString("backupFolder", null)
+        set(v) = prefs.edit().putString("backupFolder", v).apply()
+
+    var autoBackup: Boolean
+        get() = prefs.getBoolean("autoBackup", false)
+        set(v) = prefs.edit().putBoolean("autoBackup", v).apply()
+
+    /** Something changed since the last backup. Kept on disk so a change is still backed up
+     *  if the app is closed before the backup runs. */
+    var backupDirty: Boolean
+        get() = prefs.getBoolean("backupDirty", false)
+        set(v) = prefs.edit().putBoolean("backupDirty", v).apply()
+
+    var lastBackupTime: Long
+        get() = prefs.getLong("lastBackupTime", 0)
+        set(v) = prefs.edit().putLong("lastBackupTime", v).apply()
+
+    var lastBackupError: String?
+        get() = prefs.getString("lastBackupError", null)
+        set(v) = prefs.edit().putString("lastBackupError", v).apply()
 }

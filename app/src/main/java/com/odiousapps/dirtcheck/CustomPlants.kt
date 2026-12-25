@@ -45,7 +45,9 @@ object CustomPlants {
             return null
         }
         return try {
-            PlantLibrary.setCustom(parseAll(f.readText()).map { it.second })
+            // An entry identical to a built-in plant (say, one later added to library/plants.json)
+            // just shows as the built-in plant.
+            PlantLibrary.setCustom(withoutBuiltIn(parseAll(f.readText())).map { it.second })
             null
         } catch (e: Exception) {
             PlantLibrary.setCustom(emptyList())
@@ -59,9 +61,14 @@ object CustomPlants {
         val f = file(context)
         val existing = if (f.exists()) parseAll(f.readText()).associate { it.second.name.lowercase() to it.first }.toMutableMap()
         else mutableMapOf()
-        for ((raw, plant) in incoming) existing[plant.name.lowercase()] = raw
+        for ((raw, plant) in incoming) {
+            // Identical to the built-in entry: nothing to keep, and it drops an older copy.
+            if (PlantLibrary.isSameAsBuiltIn(plant)) existing.remove(plant.name.lowercase())
+            else existing[plant.name.lowercase()] = raw
+        }
         write(f, existing.values)
         load(context)
+        AutoBackup.changed(context)
         return incoming.map { it.second.name }
     }
 
@@ -74,12 +81,33 @@ object CustomPlants {
         if (kept.size == all.size) return false
         write(f, kept.map { it.first })
         load(context)
+        AutoBackup.changed(context)
         return true
     }
 
     fun list(context: Context): List<String> {
         val f = file(context)
         return if (f.exists()) parseAll(f.readText()).map { it.second.name } else emptyList()
+    }
+
+    /** Drops entries that are exactly the same as a built-in plant. */
+    fun withoutBuiltIn(entries: List<Pair<JSONObject, PlantLibrary.Plant>>) =
+        entries.filter { !PlantLibrary.isSameAsBuiltIn(it.second) }
+
+    /** Your plants for a backup: only those that aren't already in the built-in library.
+     *  A broken plants.json throws rather than being backed up as empty. */
+    fun forBackup(context: Context): JSONArray {
+        val f = file(context)
+        return JSONArray().apply { if (f.exists()) withoutBuiltIn(parseAll(f.readText())).forEach { put(it.first) } }
+    }
+
+    /** Replaces all your plants, for a restore. Checks every entry first. */
+    fun replaceAll(context: Context, plants: JSONArray) {
+        val parsed = withoutBuiltIn(parseAll(plants.toString()))
+        val f = file(context)
+        if (parsed.isEmpty()) f.delete() else write(f, parsed.map { it.first })
+        load(context)
+        AutoBackup.changed(context)
     }
 
     private fun write(f: File, entries: Collection<JSONObject>) {

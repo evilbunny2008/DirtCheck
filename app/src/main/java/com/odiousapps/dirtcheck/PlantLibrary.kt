@@ -1,7 +1,9 @@
 package com.odiousapps.dirtcheck
 
 /**
- * Built-in plant library.
+ * The plant library. The built-in plants live in library/plants.json at the top of the repo,
+ * which the build packs into the app as an asset (see app/build.gradle.kts), so the library
+ * works offline. It uses the same format as your own plants (see [CustomPlants]).
  *
  * pH and soil temperature are given for each plant. Moisture, EC, N/P/K, salinity and
  * TDS come from the plant's class (how much water it likes, how hungry it is, how well it
@@ -140,21 +142,7 @@ object PlantLibrary {
         )
     }
 
-    private const val VEG = "Vegetables"
-    private const val HERB = "Herbs"
-    private const val FRUIT = "Fruit and nuts"
-    private const val NATIVE = "Australian natives"
-    private const val ORN = "Ornamentals"
-    private const val LAWN = "Lawns"
-    private const val INDOOR = "Indoor plants"
-
     private fun Double.round1() = Math.round(this * 10) / 10.0
-
-    private fun p(
-        name: String, cat: String, phLo: Double, phHi: Double, tLo: Double, tHi: Double,
-        water: Water, feed: Feed, salt: Salt, note: String = "",
-        stages: Stages? = null, germ: Pair<Double, Double>? = null, dryOff: Boolean = false,
-    ) = Plant(name, cat, phLo to phHi, tLo to tHi, water, feed, salt, note, stages, germ, dryOff)
 
     /**
      * Profiles added from the library before growth stages existed get their stages,
@@ -185,40 +173,6 @@ object PlantLibrary {
         }
     }
 
-    /** Other names people search by. */
-    private val aliases = mapOf(
-        "Coriander" to listOf("cilantro", "chinese parsley"),
-        "Capsicum" to listOf("bell pepper", "pepper", "sweet pepper"),
-        "Chilli" to listOf("chili", "chile", "hot pepper", "jalapeno"),
-        "Eggplant" to listOf("aubergine", "brinjal"),
-        "Zucchini and squash" to listOf("courgette", "marrow", "squash"),
-        "Silverbeet" to listOf("chard", "swiss chard", "spinach beet"),
-        "Beetroot" to listOf("beet", "beets"),
-        "Spring onion (scallion)" to listOf("shallot", "shallots", "green onion", "scallion"),
-        "Sweet corn" to listOf("corn", "maize"),
-        "Sweet potato" to listOf("kumara", "yam"),
-        "Beans" to listOf("green beans", "bush beans", "climbing beans"),
-        "Peas" to listOf("snow peas", "sugar snap"),
-        "Pumpkin" to listOf("butternut", "squash"),
-        "Kale" to listOf("cavolo nero"),
-        "Garlic chives" to listOf("chinese chives", "nira", "gow choy", "allium tuberosum"),
-        "Citrus (lemon, orange, lime)" to listOf("mandarin", "grapefruit", "cumquat", "kumquat"),
-        "Stone fruit (peach, plum)" to listOf("nectarine", "apricot", "cherry"),
-        "Grapevine" to listOf("grape", "grapes"),
-        "Bay tree" to listOf("bay", "bay leaf", "bay laurel", "sweet bay", "laurel", "laurus nobilis"),
-        "Ginger" to listOf("ginger root", "zingiber"),
-        "Mulberry" to listOf("mulberries", "morus", "black mulberry", "white mulberry", "dwarf mulberry"),
-        "Bottlebrush (Callistemon)" to listOf("callistemon", "melaleuca"),
-        "Wattle (Acacia)" to listOf("acacia"),
-        "Eucalyptus" to listOf("gum tree", "gum"),
-        "Succulents and cacti" to listOf("cactus", "aloe", "jade"),
-        "Snake plant" to listOf("sansevieria", "mother in law's tongue"),
-        "Pothos" to listOf("devil's ivy", "money plant"),
-        "Peace lily" to listOf("spathiphyllum"),
-        "Couch" to listOf("bermuda grass"),
-        "Buffalo" to listOf("sir walter"),
-    )
-
     /**
      * Forgiving search: matches name, other names and category, ignoring case,
      * doubled letters ("corriander") and one wrong, missing or extra letter.
@@ -226,7 +180,7 @@ object PlantLibrary {
     fun matches(plant: Plant, query: String): Boolean {
         val q = squash(query)
         if (q.isEmpty()) return true
-        val haystacks = listOf(plant.name, plant.category) + aliases[plant.name].orEmpty() + plant.aliases
+        val haystacks = listOf(plant.name, plant.category) + plant.aliases
         return haystacks.any { h ->
             val s = squash(h)
             if (s.contains(q)) return@any true
@@ -263,9 +217,33 @@ object PlantLibrary {
         return prev[b.length]
     }
 
-    val categories = listOf(VEG, HERB, FRUIT, NATIVE, ORN, LAWN, INDOOR)
+    /** Category order in the library screen; any other category is listed after these. */
+    val categories = listOf(
+        "Vegetables", "Herbs", "Fruit and nuts", "Australian natives", "Ornamentals", "Lawns", "Indoor plants",
+    )
 
-    /** Your own plants (from plants.json), set by [CustomPlants]. */
+    /** The plants from library/plants.json as packed into this build. */
+    @Volatile
+    var bundled: List<Plant> = emptyList()
+        private set
+
+    /** Fingerprint of the packed library/plants.json, so a sync made against an older build
+     *  can be recognised and dropped (see [LibrarySync]). */
+    @Volatile
+    var bundledFingerprint: String = ""
+        private set
+
+    /** The built-in library: [bundled] with any changes synced over adb (see [LibrarySync]). */
+    @Volatile
+    var builtIn: List<Plant> = emptyList()
+        private set
+
+    @Volatile
+    private var syncedPlants: List<Plant> = emptyList()
+    @Volatile
+    private var syncedRemoved: Set<String> = emptySet()
+
+    /** Your own plants (from plants.json in the app's files), set by [CustomPlants]. */
     @Volatile
     private var customPlants: List<Plant> = emptyList()
 
@@ -274,121 +252,44 @@ object PlantLibrary {
     var plants: List<Plant> = emptyList()
         private set
 
-    fun setCustom(list: List<Plant>) {
-        customPlants = list
-        val names = list.map { it.name.lowercase() }.toSet()
-        val cats = categories
-        plants = (builtIn.filter { it.name.lowercase() !in names } + list)
-            .sortedWith(compareBy({ cats.indexOf(it.category).let { i -> if (i < 0) cats.size else i } }, { it.category }, { it.name.lowercase() }))
+    /** Loads the built-in library from its JSON text. Throws if any entry is invalid. */
+    fun loadBuiltIn(json: String) {
+        bundled = CustomPlants.parseAll(json).map { it.second.copy(custom = false) }
+        bundledFingerprint = LibrarySync.fingerprint(json)
+        syncedPlants = emptyList()
+        syncedRemoved = emptySet()
+        rebuildBuiltIn()
     }
 
-    val builtIn: List<Plant> = listOf(
-        // ---- Vegetables ----
-        p("Tomato", VEG, 6.0, 6.8, 18.0, 30.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE, "Keep moisture even to avoid blossom end rot", stages = Stages.FRUITING, germ = 20.0 to 30.0),
-        p("Capsicum", VEG, 6.0, 6.8, 20.0, 30.0, Water.MOIST, Feed.HEAVY, Salt.SENSITIVE, stages = Stages.FRUITING, germ = 21.0 to 30.0),
-        p("Chilli", VEG, 6.0, 6.8, 20.0, 32.0, Water.MODERATE, Feed.HEAVY, Salt.SENSITIVE, stages = Stages.FRUITING, germ = 21.0 to 32.0),
-        p("Eggplant", VEG, 5.5, 6.8, 21.0, 32.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE, stages = Stages.FRUITING, germ = 24.0 to 32.0),
-        p("Cucumber", VEG, 6.0, 7.0, 20.0, 32.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE, stages = Stages.FRUITING, germ = 20.0 to 32.0),
-        p("Zucchini and squash", VEG, 6.0, 7.0, 18.0, 30.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE, stages = Stages.FRUITING, germ = 21.0 to 32.0),
-        p("Pumpkin", VEG, 6.0, 7.0, 18.0, 30.0, Water.MODERATE, Feed.HEAVY, Salt.MODERATE, stages = Stages.FRUITING, germ = 21.0 to 32.0, dryOff = true),
-        p("Sweet corn", VEG, 5.8, 6.8, 16.0, 30.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE, stages = Stages.FRUITING, germ = 16.0 to 32.0),
-        p("Beans", VEG, 6.0, 7.0, 16.0, 28.0, Water.MODERATE, Feed.LIGHT, Salt.SENSITIVE, "Fixes its own nitrogen, so go easy on N", stages = Stages.FRUITING, germ = 16.0 to 30.0),
-        p("Peas", VEG, 6.0, 7.5, 10.0, 22.0, Water.MODERATE, Feed.LIGHT, Salt.SENSITIVE, "Fixes its own nitrogen, so go easy on N", stages = Stages.FRUITING, germ = 10.0 to 24.0),
-        p("Lettuce", VEG, 6.0, 7.0, 10.0, 22.0, Water.MOIST, Feed.MEDIUM, Salt.SENSITIVE, "Bolts in hot soil"),
-        p("Spinach", VEG, 6.5, 7.5, 8.0, 22.0, Water.MOIST, Feed.MEDIUM, Salt.MODERATE),
-        p("Silverbeet", VEG, 6.0, 7.5, 10.0, 25.0, Water.MOIST, Feed.MEDIUM, Salt.TOLERANT),
-        p("Cabbage", VEG, 6.0, 7.5, 10.0, 22.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE),
-        p("Broccoli", VEG, 6.0, 7.0, 10.0, 22.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE),
-        p("Cauliflower", VEG, 6.0, 7.0, 10.0, 22.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE),
-        p("Kale", VEG, 6.0, 7.5, 8.0, 24.0, Water.MOIST, Feed.MEDIUM, Salt.MODERATE),
-        p("Carrot", VEG, 6.0, 7.0, 10.0, 24.0, Water.MODERATE, Feed.LIGHT, Salt.SENSITIVE, "Too much nitrogen gives hairy, forked roots", stages = Stages.ROOT),
-        p("Beetroot", VEG, 6.0, 7.5, 10.0, 24.0, Water.MODERATE, Feed.MEDIUM, Salt.TOLERANT, stages = Stages.ROOT),
-        p("Radish", VEG, 6.0, 7.0, 8.0, 22.0, Water.MODERATE, Feed.LIGHT, Salt.SENSITIVE),
-        p("Onion", VEG, 6.0, 7.0, 10.0, 25.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE, stages = Stages.BULB, dryOff = true),
-        p("Spring onion (scallion)", VEG, 6.0, 7.0, 10.0, 25.0, Water.MOIST, Feed.MEDIUM, Salt.SENSITIVE, "Shallow roots: keep the top few cm moist"),
-        p("Garlic", VEG, 6.0, 7.0, 8.0, 22.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE, "Let the soil dry off as bulbs mature", stages = Stages.BULB, dryOff = true),
-        p("Leek", VEG, 6.0, 7.5, 10.0, 24.0, Water.MOIST, Feed.MEDIUM, Salt.MODERATE),
-        p("Potato", VEG, 5.0, 6.5, 12.0, 24.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE, "Lower pH helps prevent common scab", stages = Stages.ROOT, dryOff = true),
-        p("Sweet potato", VEG, 5.5, 6.5, 21.0, 32.0, Water.MODERATE, Feed.LIGHT, Salt.MODERATE, "Too much nitrogen gives leaves, not tubers", stages = Stages.ROOT, dryOff = true),
-        p("Asparagus", VEG, 6.5, 7.5, 12.0, 28.0, Water.MODERATE, Feed.MEDIUM, Salt.TOLERANT),
-        p("Celery", VEG, 6.0, 7.0, 12.0, 24.0, Water.WET, Feed.HEAVY, Salt.MODERATE),
-        p("Rhubarb", VEG, 5.5, 7.0, 8.0, 24.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE),
+    /** Applies changes synced over adb: [plants] are new or replace a bundled plant of the same
+     *  name, and [removed] names are taken out. */
+    fun setSynced(plants: List<Plant>, removed: Collection<String>) {
+        syncedPlants = plants.map { it.copy(custom = false) }
+        syncedRemoved = removed.map { it.lowercase() }.toSet()
+        rebuildBuiltIn()
+    }
 
-        // ---- Herbs ----
-        p("Basil", HERB, 6.0, 7.0, 20.0, 30.0, Water.MOIST, Feed.MEDIUM, Salt.SENSITIVE),
-        p("Parsley", HERB, 6.0, 7.0, 10.0, 25.0, Water.MOIST, Feed.MEDIUM, Salt.MODERATE),
-        p("Coriander", HERB, 6.2, 6.8, 10.0, 24.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE, "Bolts in hot soil"),
-        p("Mint", HERB, 6.0, 7.0, 12.0, 26.0, Water.WET, Feed.MEDIUM, Salt.MODERATE),
-        p("Chives", HERB, 6.0, 7.0, 10.0, 25.0, Water.MODERATE, Feed.MEDIUM, Salt.MODERATE),
-        p("Garlic chives", HERB, 6.0, 7.0, 10.0, 28.0, Water.MODERATE, Feed.MEDIUM, Salt.MODERATE, "Flat leaves with a mild garlic flavour; cut off flower heads to stop self-seeding"),
-        p("Bay tree", HERB, 6.0, 7.5, 10.0, 28.0, Water.MODERATE, Feed.LIGHT, Salt.MODERATE, "Needs free-draining soil: let the top few cm dry between waterings, and never let it sit wet"),
-        p("Rosemary", HERB, 6.0, 7.5, 15.0, 30.0, Water.DRY, Feed.LIGHT, Salt.MODERATE),
-        p("Thyme", HERB, 6.0, 8.0, 15.0, 30.0, Water.DRY, Feed.LIGHT, Salt.MODERATE),
-        p("Oregano", HERB, 6.0, 8.0, 15.0, 30.0, Water.DRY, Feed.LIGHT, Salt.MODERATE),
-        p("Sage", HERB, 6.0, 7.5, 15.0, 28.0, Water.DRY, Feed.LIGHT, Salt.MODERATE),
-        p("Ginger", HERB, 5.5, 6.5, 22.0, 32.0, Water.MOIST, Feed.HEAVY, Salt.SENSITIVE, "Plant rhizome pieces in warm soil; ease off watering as the leaves yellow before harvest", stages = Stages.ROOT, germ = 22.0 to 30.0, dryOff = true),
-        p("Lemongrass", HERB, 5.5, 7.0, 20.0, 32.0, Water.MOIST, Feed.MEDIUM, Salt.MODERATE),
+    private fun rebuildBuiltIn() {
+        val replaced = syncedPlants.map { it.name.lowercase() }.toSet()
+        builtIn = bundled.filter { it.name.lowercase().let { n -> n !in syncedRemoved && n !in replaced } } + syncedPlants
+        rebuild()
+    }
 
-        // ---- Fruit and nuts ----
-        p("Strawberry", FRUIT, 5.5, 6.5, 12.0, 24.0, Water.MOIST, Feed.MEDIUM, Salt.SENSITIVE, stages = Stages.FRUITING),
-        p("Blueberry", FRUIT, 4.5, 5.5, 12.0, 26.0, Water.MOIST, Feed.LIGHT, Salt.SENSITIVE, "Needs acid soil; use an azalea-type fertiliser"),
-        p("Raspberry", FRUIT, 5.5, 6.5, 10.0, 24.0, Water.MOIST, Feed.MEDIUM, Salt.SENSITIVE),
-        p("Citrus (lemon, orange, lime)", FRUIT, 6.0, 7.0, 18.0, 30.0, Water.MODERATE, Feed.HEAVY, Salt.SENSITIVE, "Hates wet feet"),
-        p("Avocado", FRUIT, 5.5, 6.5, 18.0, 28.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE, "Prone to root rot in soggy soil"),
-        p("Mango", FRUIT, 5.5, 7.0, 22.0, 32.0, Water.MODERATE, Feed.MEDIUM, Salt.MODERATE),
-        p("Banana", FRUIT, 5.5, 7.0, 22.0, 32.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE),
-        p("Passionfruit", FRUIT, 6.0, 7.0, 18.0, 30.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE),
-        p("Fig", FRUIT, 6.0, 7.5, 16.0, 30.0, Water.MODERATE, Feed.LIGHT, Salt.MODERATE),
-        p("Apple", FRUIT, 6.0, 7.0, 10.0, 24.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE),
-        p("Stone fruit (peach, plum)", FRUIT, 6.0, 7.0, 12.0, 26.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE),
-        p("Mulberry", FRUIT, 6.0, 7.5, 12.0, 30.0, Water.MODERATE, Feed.MEDIUM, Salt.MODERATE, "Drought-hardy once established, but water steadily while fruit is forming to stop it dropping"),
-        p("Grapevine", FRUIT, 5.5, 7.0, 16.0, 30.0, Water.DRY, Feed.LIGHT, Salt.MODERATE),
-        p("Olive", FRUIT, 6.5, 8.0, 15.0, 30.0, Water.DRY, Feed.LIGHT, Salt.TOLERANT),
-        p("Macadamia", FRUIT, 5.0, 6.5, 18.0, 28.0, Water.MODERATE, Feed.LOW_P, Salt.SENSITIVE, "Proteaceae: avoid high-phosphorus fertiliser"),
+    /** True if [plant] is exactly the built-in entry of the same name, so it adds nothing. */
+    fun isSameAsBuiltIn(plant: Plant): Boolean {
+        val mine = plant.copy(custom = false)
+        return builtIn.any { it == mine }
+    }
 
-        // ---- Australian natives ----
-        p("Grevillea", NATIVE, 5.0, 6.5, 12.0, 30.0, Water.DRY, Feed.LOW_P, Salt.MODERATE, "Use native (low-P) fertiliser only"),
-        p("Banksia", NATIVE, 5.0, 6.5, 12.0, 30.0, Water.DRY, Feed.LOW_P, Salt.MODERATE, "Use native (low-P) fertiliser only"),
-        p("Waratah", NATIVE, 5.0, 6.0, 10.0, 25.0, Water.MODERATE, Feed.LOW_P, Salt.SENSITIVE, "Needs excellent drainage; low-P fertiliser only"),
-        p("Boronia", NATIVE, 5.0, 6.5, 10.0, 24.0, Water.MOIST, Feed.LOW_P, Salt.SENSITIVE, "Cool, moist roots; low-P fertiliser only"),
-        p("Kangaroo paw", NATIVE, 5.5, 6.5, 12.0, 30.0, Water.DRY, Feed.LOW_P, Salt.MODERATE),
-        p("Bottlebrush (Callistemon)", NATIVE, 5.5, 7.0, 12.0, 30.0, Water.MODERATE, Feed.LIGHT, Salt.MODERATE, "Copes with wet soil better than most natives"),
-        p("Lilly pilly", NATIVE, 5.5, 7.0, 14.0, 30.0, Water.MODERATE, Feed.MEDIUM, Salt.MODERATE),
-        p("Eucalyptus", NATIVE, 5.5, 7.5, 12.0, 32.0, Water.DRY, Feed.LIGHT, Salt.MODERATE),
-        p("Wattle (Acacia)", NATIVE, 5.5, 7.5, 12.0, 32.0, Water.DRY, Feed.LIGHT, Salt.MODERATE, "Fixes its own nitrogen"),
-        p("Lomandra", NATIVE, 5.5, 8.0, 10.0, 32.0, Water.DRY, Feed.LIGHT, Salt.TOLERANT),
-        p("Westringia", NATIVE, 6.0, 8.0, 10.0, 32.0, Water.DRY, Feed.LIGHT, Salt.TOLERANT, "Good in coastal gardens"),
-        p("Native violet", NATIVE, 5.5, 7.0, 10.0, 26.0, Water.MOIST, Feed.LIGHT, Salt.SENSITIVE),
+    fun setCustom(list: List<Plant>) {
+        customPlants = list
+        rebuild()
+    }
 
-        // ---- Ornamentals ----
-        p("Rose", ORN, 6.0, 7.0, 15.0, 28.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE),
-        p("Hydrangea", ORN, 5.5, 7.0, 12.0, 26.0, Water.MOIST, Feed.MEDIUM, Salt.SENSITIVE, "Acid soil gives blue flowers, alkaline gives pink"),
-        p("Azalea", ORN, 4.5, 5.5, 12.0, 24.0, Water.MOIST, Feed.LIGHT, Salt.SENSITIVE, "Shallow roots: don't let them dry out"),
-        p("Camellia", ORN, 5.0, 6.5, 12.0, 24.0, Water.MOIST, Feed.LIGHT, Salt.SENSITIVE),
-        p("Gardenia", ORN, 5.0, 6.0, 16.0, 28.0, Water.MOIST, Feed.MEDIUM, Salt.SENSITIVE, "Yellow leaves often mean the pH is too high"),
-        p("Hibiscus", ORN, 6.0, 7.0, 18.0, 30.0, Water.MOIST, Feed.HEAVY, Salt.MODERATE),
-        p("Frangipani", ORN, 6.0, 7.0, 18.0, 32.0, Water.DRY, Feed.LIGHT, Salt.MODERATE, "Keep dry over winter"),
-        p("Lavender", ORN, 6.5, 8.0, 12.0, 30.0, Water.DRY, Feed.LIGHT, Salt.MODERATE),
-        p("Agapanthus", ORN, 6.0, 7.5, 10.0, 30.0, Water.DRY, Feed.LIGHT, Salt.TOLERANT),
-        p("Succulents and cacti", ORN, 6.0, 7.5, 15.0, 32.0, Water.VERY_DRY, Feed.LIGHT, Salt.TOLERANT, "Let the soil dry right out between waterings"),
-
-        // ---- Lawns ----
-        p("Couch", LAWN, 5.5, 7.0, 18.0, 32.0, Water.MODERATE, Feed.MEDIUM, Salt.TOLERANT),
-        p("Kikuyu", LAWN, 5.5, 7.5, 18.0, 32.0, Water.MODERATE, Feed.MEDIUM, Salt.MODERATE),
-        p("Buffalo", LAWN, 6.0, 7.5, 16.0, 32.0, Water.MODERATE, Feed.MEDIUM, Salt.TOLERANT),
-        p("Zoysia", LAWN, 6.0, 7.5, 18.0, 32.0, Water.MODERATE, Feed.LIGHT, Salt.TOLERANT),
-        p("Tall fescue", LAWN, 5.5, 7.0, 10.0, 24.0, Water.MODERATE, Feed.MEDIUM, Salt.MODERATE, "Cool-season grass"),
-
-        // ---- Indoor plants ----
-        p("Monstera", INDOOR, 5.5, 7.0, 18.0, 30.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE),
-        p("Peace lily", INDOOR, 5.8, 6.5, 18.0, 28.0, Water.MOIST, Feed.LIGHT, Salt.SENSITIVE, "Droops when dry, recovers after watering"),
-        p("Fiddle leaf fig", INDOOR, 6.0, 7.0, 18.0, 28.0, Water.MODERATE, Feed.MEDIUM, Salt.SENSITIVE, "Dislikes soggy soil"),
-        p("Pothos", INDOOR, 6.0, 7.0, 18.0, 30.0, Water.MODERATE, Feed.LIGHT, Salt.SENSITIVE),
-        p("Snake plant", INDOOR, 5.5, 7.5, 16.0, 30.0, Water.VERY_DRY, Feed.LIGHT, Salt.MODERATE, "Overwatering is the usual killer"),
-        p("Boston fern", INDOOR, 5.0, 6.5, 16.0, 26.0, Water.MOIST, Feed.LIGHT, Salt.SENSITIVE),
-    )
-
-    init {
-        setCustom(emptyList())
+    private fun rebuild() {
+        val names = customPlants.map { it.name.lowercase() }.toSet()
+        val cats = categories
+        plants = (builtIn.filter { it.name.lowercase() !in names } + customPlants)
+            .sortedWith(compareBy({ cats.indexOf(it.category).let { i -> if (i < 0) cats.size else i } }, { it.category }, { it.name.lowercase() }))
     }
 }

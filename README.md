@@ -16,12 +16,14 @@ target ranges, for each plant and each growth stage.
   against your target, colour coded amber, green or red. Auto refresh reads every 5 seconds.
 - **Your own targets:** every plant profile has an editable min and max for each reading. Leave
   one box empty for a one-sided limit, or both for no target.
-- **Plant library:** about 90 plants (vegetables, herbs, fruit and nuts, Australian natives,
+- **Plant library:** about 95 plants (vegetables, herbs, fruit and nuts, Australian natives,
   ornamentals, lawns and indoor plants) with ranges for every reading. The search copes with
   misspellings and other names (cilantro, chard, shallots and so on).
 - **Growth stages:** fruiting, bulb and root crops have separate targets for Seedling, Growing,
   Flowering or bulbing or root development, and Ripening or before harvest. Pick the plant and
   the stage from two dropdowns.
+- **Backups:** choose a folder once and DirtCheck backs up automatically after each change,
+  with no internet access needed (see [Backups](#backups)).
 - **Add plants over adb:** add your own plants to the library from a computer without reinstalling
   (see [Adding plants over adb](#adding-plants-over-adb)).
 - **Works with different probes:** register map, scaling, signed values and per-reading
@@ -75,6 +77,7 @@ Menu (⋮):
   and calibrating them. Calibration works like this:
   shown value = probe value × multiplier + offset.
 - **Find probe:** auto-detects the baud rate and address.
+- **Backups:** choose the backup folder, back up now, or restore.
 
 ### About the numbers
 
@@ -89,11 +92,65 @@ Menu (⋮):
 - The probe only measures the top 10–15 cm. For trees, test about halfway between the trunk and
   the edge of the canopy.
 
+## Backups
+
+In **Backups**, choose a folder with Android's folder picker. DirtCheck then saves a backup there
+a few seconds after you change a profile, the probe settings or your own plants. It writes one
+file a day, `dirtcheck-YYYY-MM-DD.json`, and keeps the newest 30. A backup holds your profiles
+and targets (including growth stages), probe settings and calibration, and your own library
+plants. Plants that are exactly the same as one in the built-in library are left out, since the
+app already has them.
+
+- Android doesn't allow the top of Downloads itself, so make a folder inside it, such as
+  `Download/DirtCheck`.
+- Pick a folder that Syncthing or a similar app syncs to keep copies off the phone.
+- **Restore** lists the backups in the folder, or lets you pick any backup file. It checks the
+  whole file before changing anything. Before it replaces your settings, it saves a copy of them
+  to the folder as `dirtcheck-before-restore-….json`.
+- If DirtCheck can't write to the folder (for example, it was deleted), it tells you once and
+  shows the error in Backups until you choose a folder again.
+
+DirtCheck has no internet permission. Backups only go where you put them.
+
+## The plant library file
+
+The built-in library is [`library/plants.json`](library/plants.json), a plain JSON file that the
+build packs into the app, so it works offline. To add or correct a plant, edit that file and
+rebuild. The unit tests load the file and check every entry: a mistake fails
+`./gradlew testDebugUnitTest` with the plant's name, rather than the plant quietly going missing.
+
+Entries use the same format as plants added over adb (see the table below). Keep only
+`plants.json` in the `library` folder, because everything in it is packed into the app.
+
+### Updating the library on a phone between versions
+
+There's no need to rebuild and reinstall to try out library changes:
+
+```sh
+tools/plants.sh sync              # send the repo's library/plants.json to the phone
+tools/plants.sh sync other.json   # or another copy of the file
+tools/plants.sh unsync            # back to the library the installed app was built with
+tools/plants.sh list              # shows whether the phone's library is synced
+```
+
+The app checks every entry first: if any is invalid, nothing changes. It then compares the file
+with the library it was built with and keeps only the differences (new, changed and removed
+plants).
+
+The differences last until you install a version of the app with a different library. That
+version was built from the repo, so it already has them, and the app drops the old sync. An old
+sync never wins over a newer fix.
+
+The usual routine: edit `library/plants.json`, run `tools/plants.sh sync` to see it on the phone
+straight away, and commit. The next release includes the change.
+
 ## Adding plants over adb
 
 Your own plants live in `plants.json` in the app's storage
 (`/sdcard/Android/data/com.odiousapps.dirtcheck/files/`). They're combined with the built-in
-library and marked with ★. A plant with the same name as a built-in one replaces it.
+library and marked with ★. A plant with the same name as a built-in one replaces it. A plant
+that's exactly the same as the built-in entry isn't saved. Once a plant makes it into
+`library/plants.json`, an identical copy on the phone is ignored and left out of backups.
 `tools/plants.sh` manages them:
 
 ```sh
@@ -104,6 +161,9 @@ tools/plants.sh list
 tools/plants.sh pull                      # back up plants.json from the phone
 tools/plants.sh template                  # an example entry with every option
 ```
+
+These are your own plants, separate from the library and its `sync` above: they stay until you
+remove them.
 
 Add `-s SERIAL` (or set `ANDROID_SERIAL`) when more than one device is connected.
 
@@ -142,7 +202,7 @@ Example entry:
 Bad entries are rejected with a clear message and aren't saved. New plants appear the next time
 the library is opened. The app only accepts these commands from senders holding
 `android.permission.DUMP`, which adb's shell has and ordinary apps don't. Uninstalling the app
-deletes `plants.json`, so `pull` a backup first.
+deletes `plants.json`, so make sure it's in a backup first, or `pull` it.
 
 ## Building
 
@@ -168,13 +228,18 @@ app/src/main/java/com/odiousapps/dirtcheck/
   Probe.kt                  USB serial connection, reads, auto-detect
   Modbus.kt                 Modbus RTU frames and CRC
   Model.kt                  channels, probe config, targets, profiles and stages, storage
-  PlantLibrary.kt           built-in plants, classes, growth stages, search
+  DirtCheckApp.kt           loads the built-in library when the app starts
+  LibrarySync.kt            library updates over adb between versions
+  PlantLibrary.kt           plant classes, growth stages, search
   PlantLibraryActivity.kt   library browser
   CustomPlants.kt           plants.json: parsing, checking, storage
-  PlantAdbReceiver.kt       adb add, remove and list
+  Backup.kt                 backup file format, backup folder, automatic backups
+  BackupActivity.kt         backup folder, back up now, restore
+  PlantAdbReceiver.kt       adb add, remove, list and library sync
   ProfileEditActivity.kt    target editor, including per-stage targets
   ProbeSettingsActivity.kt  connection, register map and calibration
   Ui.kt                     layout helpers, number formatting, natural sort
-app/src/test/               unit tests (protocol, library, stages, search, custom plants)
-tools/plants.sh             adb helper for your own plants
+app/src/test/               unit tests (protocol, library, stages, search, custom plants, backups, sync)
+library/plants.json         the built-in plant library
+tools/plants.sh             adb helper: your own plants and library sync
 ```

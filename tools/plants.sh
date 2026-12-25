@@ -7,9 +7,13 @@
 #   tools/plants.sh list                  list your added plants
 #   tools/plants.sh pull [file]           copy your plants.json off the phone (default: plants.json)
 #   tools/plants.sh template              print an example entry to start from
+#   tools/plants.sh sync [file]           update the phone's built-in library from the repo's
+#                                         library/plants.json (or file), no reinstall needed
+#   tools/plants.sh unsync                go back to the library the installed app was built with
 #
 # Pick a phone with -s SERIAL (or ANDROID_SERIAL) when more than one is connected.
-# New plants show up the next time the library is opened.
+# New plants show up the next time the library is opened. A sync lasts until an app version
+# with a different library is installed, which already contains what was synced.
 set -euo pipefail
 
 PKG=com.odiousapps.dirtcheck
@@ -54,6 +58,16 @@ case ${1:-} in
         out=${2:-plants.json}
         adb_ exec-out cat /sdcard/Android/data/$PKG/files/plants.json > "$out" && echo "Saved $out"
         ;;
+    sync)
+        lib=${2:-$(dirname "$0")/../library/plants.json}
+        [[ -f $lib ]] || { echo "No such file: $lib" >&2; exit 1; }
+        adb_ push "$lib" /sdcard/Android/data/$PKG/files/library-incoming.json >/dev/null 2>&1 \
+            || { echo "Couldn't copy $lib to the phone. Is DirtCheck installed, and has it been opened once?" >&2; exit 2; }
+        send -a $PKG.LIBRARY_SYNC
+        ;;
+    unsync)
+        send -a $PKG.LIBRARY_SYNC --ez reset true
+        ;;
     template)
         cat <<'JSON'
 {
@@ -85,7 +99,7 @@ A plant with the same name as a built-in one replaces it.
 HELP
         ;;
     *)
-        sed -n '2,13p' "$0" | sed 's/^# \{0,1\}//'
+        sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'
         exit 1
         ;;
 esac

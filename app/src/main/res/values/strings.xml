@@ -14,6 +14,7 @@
     <string name="delete_profile">Delete profile</string>
     <string name="probe_settings">Probe settings</string>
     <string name="find_probe">Find probe (auto-detect)</string>
+    <string name="backups">Backups</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
 </resources>

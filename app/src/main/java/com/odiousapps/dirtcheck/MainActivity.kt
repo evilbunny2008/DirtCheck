@@ -104,6 +104,7 @@ class MainActivity : AppCompatActivity() {
         store = Store(this)
         CustomPlants.load(this)?.let { Toast.makeText(this, it, Toast.LENGTH_LONG).show() }
         PlantLibrary.addStagesToExisting(store)
+        AutoBackup.catchUp(this)
         usbManager = getSystemService(UsbManager::class.java)
         probe = Probe(usbManager)
 
@@ -474,6 +475,7 @@ class MainActivity : AppCompatActivity() {
             R.id.delete_profile -> confirmDeleteProfile()
             R.id.probe_settings -> startActivity(Intent(this, ProbeSettingsActivity::class.java))
             R.id.find_probe -> findProbeSettings()
+            R.id.backups -> startActivity(Intent(this, BackupActivity::class.java))
             else -> return super.onOptionsItemSelected(item)
         }
         return true
