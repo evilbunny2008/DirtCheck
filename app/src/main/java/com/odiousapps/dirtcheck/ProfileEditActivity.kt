@@ -52,7 +52,7 @@ class ProfileEditActivity : AppCompatActivity() {
         form.note("Leave a box empty for no limit. Readings outside your range are flagged too low or too high.")
 
         stagesSwitch = SwitchMaterial(this).apply {
-            text = "Separate targets for each growth stage"
+            setText(R.string.separate_stage_targets)
             isChecked = stages.isNotEmpty()
             setPadding(0, dp(8), 0, 0)
         }
@@ -86,10 +86,11 @@ class ProfileEditActivity : AppCompatActivity() {
 
     private fun showFields(t: Map<String, Target>) {
         for ((key, fields) in rangeFields) {
-            fields.first.setText(fmt(t[key]?.min, 3))
-            fields.second.setText(fmt(t[key]?.max, 3))
-            fields.first.error = null
-            fields.second.error = null
+            val (minF, maxF) = fields
+            minF.setText(fmt(t[key]?.min, 3))
+            maxF.setText(fmt(t[key]?.max, 3))
+            minF.error = null
+            maxF.error = null
         }
     }
 
@@ -175,7 +176,7 @@ class ProfileEditActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add(0, SAVE, 0, R.string.save).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+        menu.add(0, SAVE, 0, R.string.save).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
         return true
     }
 

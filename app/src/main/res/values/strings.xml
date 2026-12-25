@@ -17,4 +17,15 @@
     <string name="backups">Backups</string>
     <string name="save">Save</string>
     <string name="cancel">Cancel</string>
+    <string name="no_value">--</string>
+    <string name="last_read">Last read: %1$s</string>
+    <string name="read_failed">Read failed: %1$s</string>
+    <string name="plant_summary">pH %1$s–%2$s · %3$s · %4$s</string>
+    <string name="backup_auto">Back up after every change</string>
+    <string name="backup_now">Back up now</string>
+    <string name="restore">Restore…</string>
+    <string name="preset_generic">Generic 8-in-1</string>
+    <string name="preset_jxct">JXCT layout</string>
+    <string name="signed">Signed</string>
+    <string name="separate_stage_targets">Separate targets for each growth stage</string>
 </resources>

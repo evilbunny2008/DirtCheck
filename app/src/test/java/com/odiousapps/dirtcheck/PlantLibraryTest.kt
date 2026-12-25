@@ -52,8 +52,8 @@ class GrowthStageTest {
         for (plant in staged) {
             val stages = plant.stageTargets()
             assertEquals(plant.name, 4, stages.size)
-            for (stage in stages) for ((key, t) in stage.targets) {
-                if (t.min != null && t.max != null) assertTrue("${plant.name} ${stage.name} $key", t.min!! <= t.max!!)
+            for ((stageName, targets) in stages) for ((key, t) in targets) {
+                if (t.min != null && t.max != null) assertTrue("${plant.name} $stageName $key", t.min!! <= t.max!!)
             }
         }
     }

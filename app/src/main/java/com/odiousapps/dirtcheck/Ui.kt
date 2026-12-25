@@ -26,6 +26,8 @@ fun AppCompatActivity.setContentWithToolbar(content: View) {
         setBackgroundColor(MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary))
         val onPrimary = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary)
         setTitleTextColor(onPrimary)
+        // The getter returns Integer? but the setter takes int, so Kotlin has no writable property.
+        @Suppress("UsePropertyAccessSyntax")
         setNavigationIconTint(onPrimary)
         overflowIcon?.setTint(onPrimary)
         popupTheme = androidx.appcompat.R.style.ThemeOverlay_AppCompat_DayNight

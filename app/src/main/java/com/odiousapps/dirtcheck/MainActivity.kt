@@ -1,5 +1,6 @@
 package com.odiousapps.dirtcheck
 
+import android.annotation.SuppressLint
 import android.app.PendingIntent
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -36,6 +37,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
+import kotlin.time.Duration.Companion.seconds
 import java.text.DateFormat
 import java.util.Date
 
@@ -97,6 +99,8 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    // No parent on purpose: setContentWithToolbar gives the root its own layout params.
+    @SuppressLint("InflateParams")
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentWithToolbar(layoutInflater.inflate(R.layout.activity_main, null))
@@ -296,11 +300,11 @@ class MainActivity : AppCompatActivity() {
         result.onSuccess {
             lastValues = it
             lastRead.visibility = View.VISIBLE
-            lastRead.text = "Last read: ${DateFormat.getTimeInstance(DateFormat.MEDIUM).format(Date())}"
+            lastRead.text = getString(R.string.last_read, DateFormat.getTimeInstance(DateFormat.MEDIUM).format(Date()))
             renderReadings()
         }.onFailure {
             lastRead.visibility = View.VISIBLE
-            lastRead.text = "Read failed: ${it.message}"
+            lastRead.text = getString(R.string.read_failed, it.message)
         }
         return result.isSuccess
     }
@@ -311,7 +315,7 @@ class MainActivity : AppCompatActivity() {
         if (seconds <= 0 || !probe.isOpen) return
         autoJob = lifecycleScope.launch {
             while (isActive) {
-                delay(seconds * 1000L)
+                delay(seconds.seconds)
                 readOnce()
             }
         }

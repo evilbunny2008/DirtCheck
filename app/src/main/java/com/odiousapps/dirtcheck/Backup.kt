@@ -20,13 +20,12 @@ import java.util.concurrent.TimeUnit
 /**
  * Backups of everything you've set up: profiles and their targets, probe settings and your
  * own library plants (only those not already in the built-in library/plants.json). A backup is one JSON file. Automatic backups go to a folder you choose
- * (through Android's folder picker, so no storage permission is needed), one file per day,
- * keeping the newest [KEEP].
+ * (through Android's folder picker, so no storage permission is needed), one file per backup,
+ * named with the date and time. DirtCheck never deletes backups: how many to keep is up to you.
  */
 object Backup {
 
     const val FORMAT = 1
-    const val KEEP = 30
     private const val PREFIX = "dirtcheck-"
     private const val MIME = "application/json"
 
@@ -145,7 +144,7 @@ object Backup {
     }
 
     /**
-     * Writes a backup into the folder: today's file, or a one-off file when [name] is given.
+     * Writes a backup into the folder, named with the date and time, or [name] when given.
      * Returns the file name. Throws IOException with a message for the user.
      */
     fun writeToFolder(context: Context, name: String? = null): String {
@@ -153,14 +152,13 @@ object Backup {
             ?: throw IOException(if (Store(context).backupFolder == null) "No backup folder chosen"
             else "DirtCheck can no longer write to the backup folder. Choose it again.")
         val text = toJson(current(context)).toString(2)
-        val fileName = name ?: (PREFIX + SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date()) + ".json")
+        val fileName = name ?: (PREFIX + stamp() + ".json")
         val file = dir.findFile(fileName) ?: dir.createFile(MIME, fileName)
             ?: throw IOException("Couldn't create $fileName in the backup folder")
         val out = runCatching { context.contentResolver.openOutputStream(file.uri, "wt") }.getOrNull()
             ?: context.contentResolver.openOutputStream(file.uri, "w")
             ?: throw IOException("Couldn't write $fileName")
         out.use { it.write(text.toByteArray()) }
-        prune(dir)
         return file.name ?: fileName
     }
 
@@ -178,21 +176,14 @@ object Backup {
 
     /** A copy of the current settings, made before a restore replaces them. */
     fun safetyCopy(context: Context): String? = runCatching {
-        writeToFolder(context, PREFIX + "before-restore-" +
-            SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.ROOT).format(Date()) + ".json")
+        writeToFolder(context, PREFIX + "before-restore-" + stamp() + ".json")
     }.getOrNull()
 
-    private fun prune(dir: DocumentFile) {
-        dir.listFiles()
-            .filter { it.isFile && it.name.orEmpty().let { n -> n.startsWith(PREFIX) && n.endsWith(".json") } }
-            .sortedByDescending { it.lastModified() }
-            .drop(KEEP)
-            .forEach { runCatching { it.delete() } }
-    }
+    private fun stamp() = SimpleDateFormat("yyyy-MM-dd-HHmmss", Locale.ROOT).format(Date())
 
-    fun describe(context: Context, file: DocumentFile): String {
-        val when_ = SimpleDateFormat("d MMM yyyy, h:mm a", Locale.getDefault()).format(Date(file.lastModified()))
-        return if (file.name.orEmpty().contains("before-restore")) "$when_ (before a restore)" else when_
+    fun describe(file: DocumentFile): String {
+        val time = SimpleDateFormat("d MMM yyyy, h:mm a", Locale.getDefault()).format(Date(file.lastModified()))
+        return if (file.name.orEmpty().contains("before-restore")) "$time (before a restore)" else time
     }
 }
 

@@ -1,6 +1,7 @@
 package com.odiousapps.dirtcheck
 
 import android.content.Context
+import androidx.core.content.edit
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -21,7 +22,7 @@ data class Channel(
         return r * scale * calMultiplier + offset
     }
 
-    fun toJson() = JSONObject()
+    fun toJson(): JSONObject = JSONObject()
         .put("key", key).put("label", label).put("unit", unit)
         .put("register", register).put("scale", scale).put("signed", signed)
         .put("offset", offset).put("calMultiplier", calMultiplier).put("enabled", enabled)
@@ -42,7 +43,7 @@ data class ProbeConfig(
     var timeoutMs: Int = 1000,
     var channels: MutableList<Channel> = Presets.generic8in1(),
 ) {
-    fun toJson() = JSONObject()
+    fun toJson(): JSONObject = JSONObject()
         .put("slaveAddress", slaveAddress).put("baudRate", baudRate)
         .put("function", function).put("timeoutMs", timeoutMs)
         .put("channels", JSONArray().apply { channels.forEach { put(it.toJson()) } })
@@ -58,7 +59,7 @@ data class ProbeConfig(
 
 /** Your own target range for one reading. Null min or max means "no limit". */
 data class Target(var min: Double?, var max: Double?) {
-    fun toJson() = JSONObject().put("min", min ?: JSONObject.NULL).put("max", max ?: JSONObject.NULL)
+    fun toJson(): JSONObject = JSONObject().put("min", min ?: JSONObject.NULL).put("max", max ?: JSONObject.NULL)
 
     companion object {
         fun fromJson(o: JSONObject) = Target(
@@ -79,7 +80,7 @@ private fun targetsFromJson(o: JSONObject): MutableMap<String, Target> {
 
 /** One growth stage's targets, e.g. "Seedling" or "Flowering & fruiting". */
 data class Stage(var name: String, val targets: MutableMap<String, Target> = mutableMapOf()) {
-    fun toJson() = JSONObject().put("name", name).put("targets", targetsToJson(targets))
+    fun toJson(): JSONObject = JSONObject().put("name", name).put("targets", targetsToJson(targets))
 
     companion object {
         fun fromJson(o: JSONObject) = Stage(o.getString("name"), targetsFromJson(o.getJSONObject("targets")))
@@ -103,9 +104,7 @@ data class Profile(
     fun currentTargets(): Map<String, Target> =
         stages.getOrNull(activeStage.coerceIn(0, maxOf(0, stages.lastIndex)))?.targets ?: targets
 
-    fun currentStageName(): String? = stages.getOrNull(activeStage)?.name
-
-    fun toJson() = JSONObject().put("name", name).put("notes", notes)
+    fun toJson(): JSONObject = JSONObject().put("name", name).put("notes", notes)
         .put("targets", targetsToJson(targets))
         .put("stages", JSONArray().apply { stages.forEach { put(it.toJson()) } })
         .put("activeStage", activeStage)
@@ -195,7 +194,7 @@ class Store(context: Context) {
             runCatching { ProbeConfig.fromJson(JSONObject(it)) }.getOrNull()
         } ?: ProbeConfig()
         set(v) {
-            prefs.edit().putString("config", v.toJson().toString()).apply()
+            prefs.edit { putString("config", v.toJson().toString()) }
             AutoBackup.changed(app)
         }
 
@@ -207,46 +206,46 @@ class Store(context: Context) {
             }.getOrNull()
         } ?: Presets.defaultProfiles()
         set(v) {
-            prefs.edit().putString("profiles", JSONArray().apply { v.forEach { put(it.toJson()) } }.toString()).apply()
+            prefs.edit { putString("profiles", JSONArray().apply { v.forEach { put(it.toJson()) } }.toString()) }
             AutoBackup.changed(app)
         }
 
     /** Which plant and stage are showing. Saved in backups, but changing it doesn't start one. */
     var activeProfile: Int
         get() = prefs.getInt("activeProfile", 0)
-        set(v) = prefs.edit().putInt("activeProfile", v).apply()
+        set(v) = prefs.edit { putInt("activeProfile", v) }
 
     /** VID:PID of the adapter last connected, so auto-connect picks it first. Not backed up. */
     var lastDevice: String?
         get() = prefs.getString("lastDevice", null)
-        set(v) = prefs.edit().putString("lastDevice", v).apply()
+        set(v) = prefs.edit { putString("lastDevice", v) }
 
     var autoRefreshSeconds: Int
         get() = prefs.getInt("autoRefresh", 0)
-        set(v) = prefs.edit().putInt("autoRefresh", v).apply()
+        set(v) = prefs.edit { putInt("autoRefresh", v) }
 
     // Backups. None of these go into a backup themselves.
 
     /** The folder the user picked for backups (a document tree URI). */
     var backupFolder: String?
         get() = prefs.getString("backupFolder", null)
-        set(v) = prefs.edit().putString("backupFolder", v).apply()
+        set(v) = prefs.edit { putString("backupFolder", v) }
 
     var autoBackup: Boolean
         get() = prefs.getBoolean("autoBackup", false)
-        set(v) = prefs.edit().putBoolean("autoBackup", v).apply()
+        set(v) = prefs.edit { putBoolean("autoBackup", v) }
 
     /** Something changed since the last backup. Kept on disk so a change is still backed up
      *  if the app is closed before the backup runs. */
     var backupDirty: Boolean
         get() = prefs.getBoolean("backupDirty", false)
-        set(v) = prefs.edit().putBoolean("backupDirty", v).apply()
+        set(v) = prefs.edit { putBoolean("backupDirty", v) }
 
     var lastBackupTime: Long
         get() = prefs.getLong("lastBackupTime", 0)
-        set(v) = prefs.edit().putLong("lastBackupTime", v).apply()
+        set(v) = prefs.edit { putLong("lastBackupTime", v) }
 
     var lastBackupError: String?
         get() = prefs.getString("lastBackupError", null)
-        set(v) = prefs.edit().putString("lastBackupError", v).apply()
+        set(v) = prefs.edit { putString("lastBackupError", v) }
 }

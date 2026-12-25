@@ -46,7 +46,7 @@ class PlantLibraryActivity : AppCompatActivity() {
             val v = convertView ?: layoutInflater.inflate(android.R.layout.simple_list_item_2, parent, false)
             v.findViewById<TextView>(android.R.id.text1).text = if (plant.custom) "${plant.name}  ★" else plant.name
             v.findViewById<TextView>(android.R.id.text2).text =
-                "pH ${fmt(plant.ph.first)}–${fmt(plant.ph.second)} · ${plant.water.label} · ${plant.feed.label}"
+                getString(R.string.plant_summary, fmt(plant.ph.first), fmt(plant.ph.second), plant.water.label, plant.feed.label)
             return v
         }
     }
