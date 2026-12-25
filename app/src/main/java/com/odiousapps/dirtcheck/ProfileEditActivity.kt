@@ -64,14 +64,14 @@ class ProfileEditActivity : AppCompatActivity() {
         stageRow.addView(stageSpinner, LinearLayout.LayoutParams(0, dp(48), 1f))
         form.addView(stageRow)
 
-        for (ch in store.config.channels) {
-            val unit = if (ch.unit.isEmpty()) "" else " (${ch.unit})"
-            form.heading(ch.label + unit + if (ch.enabled) "" else ": turned off in probe settings", 15f)
+        for ((key, label, unit, _, _, _, _, _, enabled) in store.config.channels) {
+            val unitText = if (unit.isEmpty()) "" else " ($unit)"
+            form.heading(label + unitText + if (enabled) "" else ": turned off in probe settings", 15f)
             val row = horizontal()
             val min = row.field("Min", "", numeric = true, weight = 1f)
             val max = row.field("Max", "", numeric = true, weight = 1f)
             form.addView(row)
-            rangeFields[ch.key] = min to max
+            rangeFields[key] = min to max
         }
 
         setContentWithToolbar(ScrollView(this).apply { addView(form) })
