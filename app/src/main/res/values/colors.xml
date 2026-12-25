@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="soil_brown">#FF6D4C41</color>
+    <color name="soil_brown_dark">#FF40241A</color>
+    <color name="leaf_green">#FF7CB342</color>
+
+    <color name="status_ok">#FF43A047</color>
+    <color name="status_low">#FFF9A825</color>
+    <color name="status_high">#FFE53935</color>
+    <color name="status_none">#FF9E9E9E</color>
+</resources>

@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">DirtCheck</string>
+    <string name="not_connected">No probe connected</string>
+    <string name="connect">Connect</string>
+    <string name="disconnect">Disconnect</string>
+    <string name="profile">Plant</string>
+    <string name="growth_stage">Stage</string>
+    <string name="all_season">All season</string>
+    <string name="edit_targets">Edit targets</string>
+    <string name="read_now">Read now</string>
+    <string name="auto_refresh">Auto (5 s)</string>
+    <string name="plant_library">Add from plant library</string>
+    <string name="new_profile">New profile</string>
+    <string name="delete_profile">Delete profile</string>
+    <string name="probe_settings">Probe settings</string>
+    <string name="find_probe">Find probe (auto-detect)</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+</resources>
