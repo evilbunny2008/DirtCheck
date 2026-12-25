@@ -31,6 +31,16 @@ class PlantLibraryTest {
     }
 
     /** library/plants.json is packed into the app: every entry must load, none silently dropped. */
+    /** pH and temperature have their own fields; every other range is written out in
+     *  "targets", so the file shows each plant's real numbers rather than relying on its class. */
+    @Test
+    fun everyPlantSpellsOutItsRanges() {
+        val ranges = allKeys - setOf("ph", "temperature")
+        for (plant in PlantLibrary.builtIn) {
+            assertEquals("${plant.name} targets in library/plants.json", ranges, plant.overrides.keys)
+        }
+    }
+
     @Test
     fun libraryFileLoadsWhole() {
         val entries = org.json.JSONArray(TestLibrary.file.readText()).length()

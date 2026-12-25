@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.2
+
+- Every plant in `library/plants.json` now lists all its ranges (moisture, EC, N, P, K, salinity,
+  TDS) instead of taking them from its class. Values are unchanged.
+- Unit tests run again when only the library file changes.
+
 ## 0.0.1
 
 DirtCheck reads USB 8-in-1 soil probes (Modbus over a CH340 adapter) and checks the readings
