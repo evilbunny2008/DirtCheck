@@ -7,6 +7,8 @@ import org.junit.Assert.fail
 import org.junit.Test
 
 class CustomPlantsTest {
+    init { TestLibrary.load() }
+
 
     @After
     fun reset() = PlantLibrary.setCustom(emptyList())

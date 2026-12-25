@@ -5,6 +5,8 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class PlantLibraryTest {
+    init { TestLibrary.load() }
+
     private val allKeys = Presets.generic8in1().map { it.key }.toSet()
 
     @Test
@@ -24,12 +26,23 @@ class PlantLibraryTest {
 
     @Test
     fun namesAreUnique() {
-        val names = PlantLibrary.plants.map { it.name }
-        assertEquals(names.size, names.toSet().size)
+        val names = PlantLibrary.builtIn.map { it.name.lowercase().trim() }
+        assertEquals(names.groupBy { it }.filter { it.value.size > 1 }.keys.toString(), names.size, names.toSet().size)
+    }
+
+    /** library/plants.json is packed into the app: every entry must load, none silently dropped. */
+    @Test
+    fun libraryFileLoadsWhole() {
+        val entries = org.json.JSONArray(TestLibrary.file.readText()).length()
+        assertTrue("library has plants", entries >= 90)
+        assertEquals(entries, PlantLibrary.builtIn.size)
+        assertTrue(PlantLibrary.builtIn.none { it.custom })
     }
 }
 
 class GrowthStageTest {
+    init { TestLibrary.load() }
+
     private fun plant(name: String) = PlantLibrary.plants.first { it.name == name }
 
     @Test
@@ -78,6 +91,8 @@ class GrowthStageTest {
 }
 
 class LibrarySearchTest {
+    init { TestLibrary.load() }
+
     private fun search(q: String) = PlantLibrary.plants.filter { PlantLibrary.matches(it, q) }.map { it.name }
 
     @Test

@@ -5,6 +5,7 @@
     <uses-feature android:name="android.hardware.usb.host" android:required="true" />
 
     <application
+        android:name=".DirtCheckApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -44,6 +45,10 @@
             android:name=".ProbeSettingsActivity"
             android:parentActivityName=".MainActivity"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".BackupActivity"
+            android:parentActivityName=".MainActivity" />
+
         <!-- Add your own library plants over adb (see tools/plants.sh). Only senders holding
              DUMP, which adb's shell has and ordinary apps don't, can reach it. -->
         <receiver
@@ -54,6 +59,7 @@
                 <action android:name="com.odiousapps.dirtcheck.PLANT_ADD" />
                 <action android:name="com.odiousapps.dirtcheck.PLANT_REMOVE" />
                 <action android:name="com.odiousapps.dirtcheck.PLANT_LIST" />
+                <action android:name="com.odiousapps.dirtcheck.LIBRARY_SYNC" />
             </intent-filter>
         </receiver>
     </application>

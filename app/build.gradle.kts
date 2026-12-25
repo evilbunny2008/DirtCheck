@@ -26,6 +26,13 @@ android {
             }
         }
     }
+    // The plant library is kept as a plain JSON file at the top of the repo (library/plants.json)
+    // and packed into the app as an asset, so it works offline.
+    sourceSets {
+        getByName("main") {
+            assets.directories.add(rootProject.file("library").path)
+        }
+    }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
@@ -38,6 +45,7 @@ dependencies {
     implementation(libs.material)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.usb.serial)
+    implementation(libs.androidx.documentfile)
     testImplementation(libs.junit)
     testImplementation(libs.org.json)  // real org.json for JVM unit tests
     androidTestImplementation(libs.androidx.espresso.core)

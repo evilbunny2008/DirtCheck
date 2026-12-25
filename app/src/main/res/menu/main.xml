@@ -5,4 +5,5 @@
     <item android:id="@+id/delete_profile" android:title="@string/delete_profile" />
     <item android:id="@+id/probe_settings" android:title="@string/probe_settings" />
     <item android:id="@+id/find_probe" android:title="@string/find_probe" />
+    <item android:id="@+id/backups" android:title="@string/backups" />
 </menu>
