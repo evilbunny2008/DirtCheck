@@ -67,6 +67,6 @@ class LibrarySyncTest {
     fun fingerprintFollowsTheFile() {
         val text = TestLibrary.file.readText()
         assertEquals(PlantLibrary.bundledFingerprint, LibrarySync.fingerprint(text))
-        assertTrue(LibrarySync.fingerprint(text) != LibrarySync.fingerprint(text + " "))
+        assertTrue(LibrarySync.fingerprint(text) != LibrarySync.fingerprint("$text "))
     }
 }

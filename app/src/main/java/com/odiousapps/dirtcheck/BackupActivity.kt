@@ -63,7 +63,7 @@ class BackupActivity : AppCompatActivity() {
 
         form.heading("Automatic backups")
         autoSwitch = SwitchMaterial(this).apply {
-            text = "Back up after every change"
+            setText(R.string.backup_auto)
             setOnCheckedChangeListener { _, on ->
                 if (on == store.autoBackup) return@setOnCheckedChangeListener
                 store.autoBackup = on
@@ -75,20 +75,21 @@ class BackupActivity : AppCompatActivity() {
             }
         }
         form.addView(autoSwitch)
-        form.note("Saves one file a day, dirtcheck-YYYY-MM-DD.json, a few seconds after you change " +
-            "a profile, probe settings or your own plants, and keeps the newest ${Backup.KEEP} files.")
+        form.note("Saves a backup a few seconds after you change a profile, probe settings or your own " +
+            "plants, as dirtcheck-YYYY-MM-DD-HHMMSS.json. Old backups are never deleted, so clear " +
+            "out the folder yourself when you want to.")
         statusText = TextView(this).apply { setPadding(0, dp(8), 0, 0) }
         form.addView(statusText)
 
         form.heading("Back up and restore")
         val row = horizontal()
         nowButton = MaterialButton(this).apply {
-            text = "Back up now"
+            setText(R.string.backup_now)
             setOnClickListener { backUpNow() }
         }
         row.addView(nowButton, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f).apply { marginEnd = dp(8) })
         row.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = "Restore…"
+            setText(R.string.restore)
             setOnClickListener { chooseBackup() }
         }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         form.addView(row)
@@ -141,7 +142,7 @@ class BackupActivity : AppCompatActivity() {
         AutoBackup.run({ Backup.list(this) }) { result ->
             if (isDestroyed) return@run
             val files = result.getOrDefault(emptyList())
-            val labels = files.map { Backup.describe(this, it) } + "Choose a file…"
+            val labels = files.map { Backup.describe(it) } + "Choose a file…"
             MaterialAlertDialogBuilder(this)
                 .setTitle("Restore which backup?")
                 .setItems(labels.toTypedArray()) { _, which ->

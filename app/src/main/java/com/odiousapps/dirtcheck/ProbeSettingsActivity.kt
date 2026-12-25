@@ -70,11 +70,11 @@ class ProbeSettingsActivity : AppCompatActivity() {
         form.heading("Register map preset")
         val presets = form.context.horizontal()
         presets.addView(MaterialButton(this).apply {
-            text = "Generic 8-in-1"
+            setText(R.string.preset_generic)
             setOnClickListener { applyPreset(Presets.generic8in1()) }
         })
         presets.addView(MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
-            text = "JXCT layout"
+            setText(R.string.preset_jxct)
             setOnClickListener { applyPreset(Presets.jxct()) }
         })
         form.addView(presets)
@@ -98,7 +98,7 @@ class ProbeSettingsActivity : AppCompatActivity() {
             val mid = horizontal()
             val reg = mid.field("Register", "0x%04X".format(ch.register), weight = 1f)
             val scale = mid.field("Scale", fmt(ch.scale, 6), numeric = true, weight = 1f)
-            val signed = CheckBox(this).apply { isChecked = ch.signed; text = "Signed" }
+            val signed = CheckBox(this).apply { isChecked = ch.signed; setText(R.string.signed) }
             mid.addView(signed)
             card.addView(mid)
 
@@ -154,7 +154,7 @@ class ProbeSettingsActivity : AppCompatActivity() {
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add(0, SAVE, 0, R.string.save).setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+        menu.add(0, SAVE, 0, R.string.save).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM)
         return true
     }
 

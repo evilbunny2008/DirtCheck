@@ -1,5 +1,7 @@
 package com.odiousapps.dirtcheck
 
+import kotlin.math.roundToLong
+
 /**
  * The plant library. The built-in plants live in library/plants.json at the top of the repo,
  * which the build packs into the app as an asset (see app/build.gradle.kts), so the library
@@ -142,7 +144,7 @@ object PlantLibrary {
         )
     }
 
-    private fun Double.round1() = Math.round(this * 10) / 10.0
+    private fun Double.round1() = (this * 10).roundToLong() / 10.0
 
     /**
      * Profiles added from the library before growth stages existed get their stages,

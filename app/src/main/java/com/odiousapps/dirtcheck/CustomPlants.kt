@@ -142,7 +142,7 @@ object CustomPlants {
             if (lo > hi) bad("\"$key\" min is above max")
             return lo to hi
         }
-        fun <E : Enum<E>> choice(key: String, values: Array<E>, required: Boolean): E? {
+        fun <E : Enum<E>> choice(key: String, values: List<E>, required: Boolean): E? {
             val v = o.optString(key).trim()
             if (v.isEmpty()) return if (required) bad("missing \"$key\" (one of ${values.joinToString { it.name }})") else null
             return values.firstOrNull { it.name.equals(v, ignoreCase = true) }
@@ -174,11 +174,11 @@ object CustomPlants {
             category = category,
             ph = ph,
             temp = temp,
-            water = choice("water", PlantLibrary.Water.values(), true)!!,
-            feed = choice("feed", PlantLibrary.Feed.values(), true)!!,
-            salt = choice("salt", PlantLibrary.Salt.values(), true)!!,
+            water = choice("water", PlantLibrary.Water.entries, true)!!,
+            feed = choice("feed", PlantLibrary.Feed.entries, true)!!,
+            salt = choice("salt", PlantLibrary.Salt.entries, true)!!,
             note = o.optString("note").trim(),
-            stages = choice("stages", PlantLibrary.Stages.values(), false),
+            stages = choice("stages", PlantLibrary.Stages.entries, false),
             germ = range("germ", false),
             dryOff = o.optBoolean("dryOff", false),
             aliases = aliases,

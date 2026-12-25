@@ -117,8 +117,9 @@ Menu (⋮):
 ## Backups
 
 In **Backups**, choose a folder with Android's folder picker. DirtCheck then saves a backup there
-a few seconds after you change a profile, the probe settings or your own plants. It writes one
-file a day, `dirtcheck-YYYY-MM-DD.json`, and keeps the newest 30. A backup holds your profiles
+a few seconds after you change a profile, the probe settings or your own plants, as
+`dirtcheck-YYYY-MM-DD-HHMMSS.json`. DirtCheck never deletes backups, so how many you keep is up
+to you. A backup holds your profiles
 and targets (including growth stages), probe settings and calibration, and your own library
 plants. Plants that are exactly the same as one in the built-in library are left out, since the
 app already has them.
