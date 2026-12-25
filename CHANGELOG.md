@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (0.0.1)
+## 0.0.1
 
 DirtCheck reads USB 8-in-1 soil probes (Modbus over a CH340 adapter) and checks the readings
 against targets for each plant.
