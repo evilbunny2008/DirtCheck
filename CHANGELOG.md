@@ -5,6 +5,7 @@
 - Every plant in `library/plants.json` now lists all its ranges (moisture, EC, N, P, K, salinity,
   TDS) instead of taking them from its class. Values are unchanged.
 - Unit tests run again when only the library file changes.
+- `library/plants.json` is sorted naturally by name.
 
 ## 0.0.1
 

@@ -41,6 +41,14 @@ class PlantLibraryTest {
         }
     }
 
+    /** Kept in natural order by name, so a plant is easy to find (and add) in the file. */
+    @Test
+    fun libraryFileIsSortedByName() {
+        val a = org.json.JSONArray(TestLibrary.file.readText())
+        val names = List(a.length()) { a.getJSONObject(it).getString("name") }
+        assertEquals(names.sortedWith(::naturalCompare), names)
+    }
+
     @Test
     fun libraryFileLoadsWhole() {
         val entries = org.json.JSONArray(TestLibrary.file.readText()).length()
