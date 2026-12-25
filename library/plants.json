@@ -1,15 +1,104 @@
 [
   {
-    "name": "Tomato",
+    "name": "Agapanthus",
+    "category": "Ornamentals",
+    "ph": [6.0, 7.5],
+    "temp": [10, 30],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "TOLERANT",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Apple",
+    "category": "Fruit and nuts",
+    "ph": [6.0, 7.0],
+    "temp": [10, 24],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Asparagus",
     "category": "Vegetables",
-    "ph": [6.0, 6.8],
-    "temp": [18, 30],
+    "ph": [6.5, 7.5],
+    "temp": [12, 28],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "TOLERANT",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Avocado",
+    "category": "Fruit and nuts",
+    "ph": [5.5, 6.5],
+    "temp": [18, 28],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "note": "Prone to root rot in soggy soil",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Azalea",
+    "category": "Ornamentals",
+    "ph": [4.5, 5.5],
+    "temp": [12, 24],
+    "water": "MOIST",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "note": "Shallow roots: don't let them dry out",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Banana",
+    "category": "Fruit and nuts",
+    "ph": [5.5, 7.0],
+    "temp": [22, 32],
     "water": "MOIST",
     "feed": "HEAVY",
     "salt": "MODERATE",
-    "stages": "FRUITING",
-    "germ": [20, 30],
-    "note": "Keep moisture even to avoid blossom end rot",
     "targets": {
       "moisture": [30, 50],
       "ec": [500, 1800],
@@ -21,148 +110,58 @@
     }
   },
   {
-    "name": "Capsicum",
-    "category": "Vegetables",
-    "ph": [6.0, 6.8],
+    "name": "Banksia",
+    "category": "Australian natives",
+    "ph": [5.0, 6.5],
+    "temp": [12, 30],
+    "water": "DRY",
+    "feed": "LOW_P",
+    "salt": "MODERATE",
+    "note": "Use native (low-P) fertiliser only",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [50, 500],
+      "n": [10, 50],
+      "p": [null, 10],
+      "k": [50, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Basil",
+    "category": "Herbs",
+    "ph": [6.0, 7.0],
     "temp": [20, 30],
     "water": "MOIST",
-    "feed": "HEAVY",
+    "feed": "MEDIUM",
     "salt": "SENSITIVE",
-    "stages": "FRUITING",
-    "germ": [21, 30],
-    "aliases": ["bell pepper", "pepper", "sweet pepper"],
     "targets": {
       "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
       "salinity": [null, 400],
       "tds": [null, 500]
     }
   },
   {
-    "name": "Chilli",
-    "category": "Vegetables",
-    "ph": [6.0, 6.8],
-    "temp": [20, 32],
+    "name": "Bay tree",
+    "category": "Herbs",
+    "ph": [6.0, 7.5],
+    "temp": [10, 28],
     "water": "MODERATE",
-    "feed": "HEAVY",
-    "salt": "SENSITIVE",
-    "stages": "FRUITING",
-    "germ": [21, 32],
-    "aliases": ["chili", "chile", "hot pepper", "jalapeno"],
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "note": "Needs free-draining soil: let the top few cm dry between waterings, and never let it sit wet",
+    "aliases": ["bay", "bay leaf", "bay laurel", "sweet bay", "laurel", "laurus nobilis"],
     "targets": {
       "moisture": [20, 40],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Eggplant",
-    "category": "Vegetables",
-    "ph": [5.5, 6.8],
-    "temp": [21, 32],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "stages": "FRUITING",
-    "germ": [24, 32],
-    "aliases": ["aubergine", "brinjal"],
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Cucumber",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [20, 32],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "stages": "FRUITING",
-    "germ": [20, 32],
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Zucchini and squash",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [18, 30],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "stages": "FRUITING",
-    "germ": [21, 32],
-    "aliases": ["courgette", "marrow", "squash"],
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Pumpkin",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [18, 30],
-    "water": "MODERATE",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "stages": "FRUITING",
-    "germ": [21, 32],
-    "dryOff": true,
-    "aliases": ["butternut", "squash"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Sweet corn",
-    "category": "Vegetables",
-    "ph": [5.8, 6.8],
-    "temp": [16, 30],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "stages": "FRUITING",
-    "germ": [16, 32],
-    "aliases": ["corn", "maize"],
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
       "salinity": [null, 800],
       "tds": [null, 1000]
     }
@@ -179,177 +178,6 @@
     "germ": [16, 30],
     "note": "Fixes its own nitrogen, so go easy on N",
     "aliases": ["green beans", "bush beans", "climbing beans"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Peas",
-    "category": "Vegetables",
-    "ph": [6.0, 7.5],
-    "temp": [10, 22],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "SENSITIVE",
-    "stages": "FRUITING",
-    "germ": [10, 24],
-    "note": "Fixes its own nitrogen, so go easy on N",
-    "aliases": ["snow peas", "sugar snap"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Lettuce",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [10, 22],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "note": "Bolts in hot soil",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Spinach",
-    "category": "Vegetables",
-    "ph": [6.5, 7.5],
-    "temp": [8, 22],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Silverbeet",
-    "category": "Vegetables",
-    "ph": [6.0, 7.5],
-    "temp": [10, 25],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "TOLERANT",
-    "aliases": ["chard", "swiss chard", "spinach beet"],
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Cabbage",
-    "category": "Vegetables",
-    "ph": [6.0, 7.5],
-    "temp": [10, 22],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Broccoli",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [10, 22],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Cauliflower",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [10, 22],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Kale",
-    "category": "Vegetables",
-    "ph": [6.0, 7.5],
-    "temp": [8, 24],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "aliases": ["cavolo nero"],
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Carrot",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [10, 24],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "SENSITIVE",
-    "stages": "ROOT",
-    "note": "Too much nitrogen gives hairy, forked roots",
     "targets": {
       "moisture": [20, 40],
       "ec": [100, 700],
@@ -381,13 +209,15 @@
     }
   },
   {
-    "name": "Radish",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [8, 22],
+    "name": "Begonia",
+    "category": "Ornamentals",
+    "ph": [5.5, 6.5],
+    "temp": [16, 26],
     "water": "MODERATE",
     "feed": "LIGHT",
     "salt": "SENSITIVE",
+    "note": "Keep evenly moist but never soggy: rot is the usual killer. Tuberous begonias die back in winter, so keep their soil almost dry until spring",
+    "aliases": ["wax begonia", "bedding begonia", "tuberous begonia", "rex begonia", "angel wing begonia", "cane begonia", "dragon wing begonia"],
     "targets": {
       "moisture": [20, 40],
       "ec": [100, 700],
@@ -399,15 +229,320 @@
     }
   },
   {
-    "name": "Onion",
+    "name": "Blueberry",
+    "category": "Fruit and nuts",
+    "ph": [4.5, 5.5],
+    "temp": [12, 26],
+    "water": "MOIST",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "note": "Needs acid soil; use an azalea-type fertiliser",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Boronia",
+    "category": "Australian natives",
+    "ph": [5.0, 6.5],
+    "temp": [10, 24],
+    "water": "MOIST",
+    "feed": "LOW_P",
+    "salt": "SENSITIVE",
+    "note": "Cool, moist roots; low-P fertiliser only",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [50, 500],
+      "n": [10, 50],
+      "p": [null, 10],
+      "k": [50, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Boston fern",
+    "category": "Indoor plants",
+    "ph": [5.0, 6.5],
+    "temp": [16, 26],
+    "water": "MOIST",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Bottlebrush (Callistemon)",
+    "category": "Australian natives",
+    "ph": [5.5, 7.0],
+    "temp": [12, 30],
+    "water": "MODERATE",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "note": "Copes with wet soil better than most natives",
+    "aliases": ["callistemon", "melaleuca"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Broccoli",
     "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [10, 22],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Buffalo",
+    "category": "Lawns",
+    "ph": [6.0, 7.5],
+    "temp": [16, 32],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "TOLERANT",
+    "aliases": ["sir walter"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Cabbage",
+    "category": "Vegetables",
+    "ph": [6.0, 7.5],
+    "temp": [10, 22],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Camellia",
+    "category": "Ornamentals",
+    "ph": [5.0, 6.5],
+    "temp": [12, 24],
+    "water": "MOIST",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Capsicum",
+    "category": "Vegetables",
+    "ph": [6.0, 6.8],
+    "temp": [20, 30],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "SENSITIVE",
+    "stages": "FRUITING",
+    "germ": [21, 30],
+    "aliases": ["bell pepper", "pepper", "sweet pepper"],
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Carrot",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [10, 24],
+    "water": "MODERATE",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "stages": "ROOT",
+    "note": "Too much nitrogen gives hairy, forked roots",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Cauliflower",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [10, 22],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Celery",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [12, 24],
+    "water": "WET",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [40, 60],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Chilli",
+    "category": "Vegetables",
+    "ph": [6.0, 6.8],
+    "temp": [20, 32],
+    "water": "MODERATE",
+    "feed": "HEAVY",
+    "salt": "SENSITIVE",
+    "stages": "FRUITING",
+    "germ": [21, 32],
+    "aliases": ["chili", "chile", "hot pepper", "jalapeno"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Chinese evergreen",
+    "category": "Indoor plants",
+    "ph": [5.6, 6.5],
+    "temp": [18, 29],
+    "water": "MODERATE",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "note": "Let the top few cm dry between waterings and keep it above 15 °C. Brown leaf tips usually mean salt build-up: flush the pot with plenty of water",
+    "aliases": ["aglaonema", "red aglaonema", "silver bay", "maria aglaonema", "siam aurora"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Chives",
+    "category": "Herbs",
     "ph": [6.0, 7.0],
     "temp": [10, 25],
     "water": "MODERATE",
     "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Citrus (lemon, orange, lime)",
+    "category": "Fruit and nuts",
+    "ph": [6.0, 7.0],
+    "temp": [18, 30],
+    "water": "MODERATE",
+    "feed": "HEAVY",
     "salt": "SENSITIVE",
-    "stages": "BULB",
-    "dryOff": true,
+    "note": "Hates wet feet",
+    "aliases": ["mandarin", "grapefruit", "cumquat", "kumquat"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Coriander",
+    "category": "Herbs",
+    "ph": [6.2, 6.8],
+    "temp": [10, 24],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "note": "Bolts in hot soil",
+    "aliases": ["cilantro", "chinese parsley"],
     "targets": {
       "moisture": [20, 40],
       "ec": [300, 1200],
@@ -419,15 +554,149 @@
     }
   },
   {
-    "name": "Spring onion (scallion)",
+    "name": "Couch",
+    "category": "Lawns",
+    "ph": [5.5, 7.0],
+    "temp": [18, 32],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "TOLERANT",
+    "aliases": ["bermuda grass"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Cucumber",
     "category": "Vegetables",
     "ph": [6.0, 7.0],
-    "temp": [10, 25],
+    "temp": [20, 32],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "stages": "FRUITING",
+    "germ": [20, 32],
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Eggplant",
+    "category": "Vegetables",
+    "ph": [5.5, 6.8],
+    "temp": [21, 32],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "stages": "FRUITING",
+    "germ": [24, 32],
+    "aliases": ["aubergine", "brinjal"],
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Eucalyptus",
+    "category": "Australian natives",
+    "ph": [5.5, 7.5],
+    "temp": [12, 32],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "aliases": ["gum tree", "gum"],
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Fiddle leaf fig",
+    "category": "Indoor plants",
+    "ph": [6.0, 7.0],
+    "temp": [18, 28],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "note": "Dislikes soggy soil",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Fig",
+    "category": "Fruit and nuts",
+    "ph": [6.0, 7.5],
+    "temp": [16, 30],
+    "water": "MODERATE",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Frangipani",
+    "category": "Ornamentals",
+    "ph": [6.0, 7.0],
+    "temp": [18, 32],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "note": "Keep dry over winter",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Gardenia",
+    "category": "Ornamentals",
+    "ph": [5.0, 6.0],
+    "temp": [16, 28],
     "water": "MOIST",
     "feed": "MEDIUM",
     "salt": "SENSITIVE",
-    "note": "Shallow roots: keep the top few cm moist",
-    "aliases": ["shallot", "shallots", "green onion", "scallion"],
+    "note": "Yellow leaves often mean the pH is too high",
     "targets": {
       "moisture": [30, 50],
       "ec": [300, 1200],
@@ -460,213 +729,6 @@
     }
   },
   {
-    "name": "Leek",
-    "category": "Vegetables",
-    "ph": [6.0, 7.5],
-    "temp": [10, 24],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Potato",
-    "category": "Vegetables",
-    "ph": [5.0, 6.5],
-    "temp": [12, 24],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "stages": "ROOT",
-    "dryOff": true,
-    "note": "Lower pH helps prevent common scab",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Sweet potato",
-    "category": "Vegetables",
-    "ph": [5.5, 6.5],
-    "temp": [21, 32],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "stages": "ROOT",
-    "dryOff": true,
-    "note": "Too much nitrogen gives leaves, not tubers",
-    "aliases": ["kumara", "yam"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Asparagus",
-    "category": "Vegetables",
-    "ph": [6.5, 7.5],
-    "temp": [12, 28],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "TOLERANT",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Celery",
-    "category": "Vegetables",
-    "ph": [6.0, 7.0],
-    "temp": [12, 24],
-    "water": "WET",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [40, 60],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Rhubarb",
-    "category": "Vegetables",
-    "ph": [5.5, 7.0],
-    "temp": [8, 24],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Basil",
-    "category": "Herbs",
-    "ph": [6.0, 7.0],
-    "temp": [20, 30],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Parsley",
-    "category": "Herbs",
-    "ph": [6.0, 7.0],
-    "temp": [10, 25],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Coriander",
-    "category": "Herbs",
-    "ph": [6.2, 6.8],
-    "temp": [10, 24],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "note": "Bolts in hot soil",
-    "aliases": ["cilantro", "chinese parsley"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Mint",
-    "category": "Herbs",
-    "ph": [6.0, 7.0],
-    "temp": [12, 26],
-    "water": "WET",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [40, 60],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Chives",
-    "category": "Herbs",
-    "ph": [6.0, 7.0],
-    "temp": [10, 25],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
     "name": "Garlic chives",
     "category": "Herbs",
     "ph": [6.0, 7.0],
@@ -682,98 +744,6 @@
       "n": [40, 120],
       "p": [20, 60],
       "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Bay tree",
-    "category": "Herbs",
-    "ph": [6.0, 7.5],
-    "temp": [10, 28],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "note": "Needs free-draining soil: let the top few cm dry between waterings, and never let it sit wet",
-    "aliases": ["bay", "bay leaf", "bay laurel", "sweet bay", "laurel", "laurus nobilis"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Rosemary",
-    "category": "Herbs",
-    "ph": [6.0, 7.5],
-    "temp": [15, 30],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Thyme",
-    "category": "Herbs",
-    "ph": [6.0, 8.0],
-    "temp": [15, 30],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Oregano",
-    "category": "Herbs",
-    "ph": [6.0, 8.0],
-    "temp": [15, 30],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Sage",
-    "category": "Herbs",
-    "ph": [6.0, 7.5],
-    "temp": [15, 28],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
       "salinity": [null, 800],
       "tds": [null, 1000]
     }
@@ -802,248 +772,6 @@
     }
   },
   {
-    "name": "Lemongrass",
-    "category": "Herbs",
-    "ph": [5.5, 7.0],
-    "temp": [20, 32],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Strawberry",
-    "category": "Fruit and nuts",
-    "ph": [5.5, 6.5],
-    "temp": [12, 24],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "stages": "FRUITING",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Blueberry",
-    "category": "Fruit and nuts",
-    "ph": [4.5, 5.5],
-    "temp": [12, 26],
-    "water": "MOIST",
-    "feed": "LIGHT",
-    "salt": "SENSITIVE",
-    "note": "Needs acid soil; use an azalea-type fertiliser",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Raspberry",
-    "category": "Fruit and nuts",
-    "ph": [5.5, 6.5],
-    "temp": [10, 24],
-    "water": "MOIST",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Citrus (lemon, orange, lime)",
-    "category": "Fruit and nuts",
-    "ph": [6.0, 7.0],
-    "temp": [18, 30],
-    "water": "MODERATE",
-    "feed": "HEAVY",
-    "salt": "SENSITIVE",
-    "note": "Hates wet feet",
-    "aliases": ["mandarin", "grapefruit", "cumquat", "kumquat"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Avocado",
-    "category": "Fruit and nuts",
-    "ph": [5.5, 6.5],
-    "temp": [18, 28],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "note": "Prone to root rot in soggy soil",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Mango",
-    "category": "Fruit and nuts",
-    "ph": [5.5, 7.0],
-    "temp": [22, 32],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Banana",
-    "category": "Fruit and nuts",
-    "ph": [5.5, 7.0],
-    "temp": [22, 32],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Passionfruit",
-    "category": "Fruit and nuts",
-    "ph": [6.0, 7.0],
-    "temp": [18, 30],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Fig",
-    "category": "Fruit and nuts",
-    "ph": [6.0, 7.5],
-    "temp": [16, 30],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Apple",
-    "category": "Fruit and nuts",
-    "ph": [6.0, 7.0],
-    "temp": [10, 24],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Stone fruit (peach, plum)",
-    "category": "Fruit and nuts",
-    "ph": [6.0, 7.0],
-    "temp": [12, 26],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "aliases": ["nectarine", "apricot", "cherry"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Mulberry",
-    "category": "Fruit and nuts",
-    "ph": [6.0, 7.5],
-    "temp": [12, 30],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "note": "Drought-hardy once established, but water steadily while fruit is forming to stop it dropping",
-    "aliases": ["mulberries", "morus", "black mulberry", "white mulberry", "dwarf mulberry"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
     "name": "Grapevine",
     "category": "Fruit and nuts",
     "ph": [5.5, 7.0],
@@ -1060,43 +788,6 @@
       "k": [60, 150],
       "salinity": [null, 800],
       "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Olive",
-    "category": "Fruit and nuts",
-    "ph": [6.5, 8.0],
-    "temp": [15, 30],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "TOLERANT",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Macadamia",
-    "category": "Fruit and nuts",
-    "ph": [5.0, 6.5],
-    "temp": [18, 28],
-    "water": "MODERATE",
-    "feed": "LOW_P",
-    "salt": "SENSITIVE",
-    "note": "Proteaceae: avoid high-phosphorus fertiliser",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [50, 500],
-      "n": [10, 50],
-      "p": [null, 10],
-      "k": [50, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
     }
   },
   {
@@ -1119,217 +810,10 @@
     }
   },
   {
-    "name": "Banksia",
-    "category": "Australian natives",
-    "ph": [5.0, 6.5],
-    "temp": [12, 30],
-    "water": "DRY",
-    "feed": "LOW_P",
-    "salt": "MODERATE",
-    "note": "Use native (low-P) fertiliser only",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [50, 500],
-      "n": [10, 50],
-      "p": [null, 10],
-      "k": [50, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Waratah",
-    "category": "Australian natives",
-    "ph": [5.0, 6.0],
-    "temp": [10, 25],
-    "water": "MODERATE",
-    "feed": "LOW_P",
-    "salt": "SENSITIVE",
-    "note": "Needs excellent drainage; low-P fertiliser only",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [50, 500],
-      "n": [10, 50],
-      "p": [null, 10],
-      "k": [50, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Boronia",
-    "category": "Australian natives",
-    "ph": [5.0, 6.5],
-    "temp": [10, 24],
-    "water": "MOIST",
-    "feed": "LOW_P",
-    "salt": "SENSITIVE",
-    "note": "Cool, moist roots; low-P fertiliser only",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [50, 500],
-      "n": [10, 50],
-      "p": [null, 10],
-      "k": [50, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Kangaroo paw",
-    "category": "Australian natives",
-    "ph": [5.5, 6.5],
-    "temp": [12, 30],
-    "water": "DRY",
-    "feed": "LOW_P",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [50, 500],
-      "n": [10, 50],
-      "p": [null, 10],
-      "k": [50, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Bottlebrush (Callistemon)",
-    "category": "Australian natives",
-    "ph": [5.5, 7.0],
-    "temp": [12, 30],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "note": "Copes with wet soil better than most natives",
-    "aliases": ["callistemon", "melaleuca"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Lilly pilly",
-    "category": "Australian natives",
-    "ph": [5.5, 7.0],
-    "temp": [14, 30],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Eucalyptus",
-    "category": "Australian natives",
-    "ph": [5.5, 7.5],
-    "temp": [12, 32],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "aliases": ["gum tree", "gum"],
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Wattle (Acacia)",
-    "category": "Australian natives",
-    "ph": [5.5, 7.5],
-    "temp": [12, 32],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "note": "Fixes its own nitrogen",
-    "aliases": ["acacia"],
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Lomandra",
-    "category": "Australian natives",
-    "ph": [5.5, 8.0],
-    "temp": [10, 32],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "TOLERANT",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Westringia",
-    "category": "Australian natives",
-    "ph": [6.0, 8.0],
-    "temp": [10, 32],
-    "water": "DRY",
-    "feed": "LIGHT",
-    "salt": "TOLERANT",
-    "note": "Good in coastal gardens",
-    "targets": {
-      "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Native violet",
-    "category": "Australian natives",
-    "ph": [5.5, 7.0],
-    "temp": [10, 26],
-    "water": "MOIST",
-    "feed": "LIGHT",
-    "salt": "SENSITIVE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Rose",
+    "name": "Hibiscus",
     "category": "Ornamentals",
     "ph": [6.0, 7.0],
-    "temp": [15, 28],
+    "temp": [18, 30],
     "water": "MOIST",
     "feed": "HEAVY",
     "salt": "MODERATE",
@@ -1363,94 +847,76 @@
     }
   },
   {
-    "name": "Azalea",
+    "name": "Ivy",
     "category": "Ornamentals",
-    "ph": [4.5, 5.5],
-    "temp": [12, 24],
-    "water": "MOIST",
+    "ph": [6.0, 7.5],
+    "temp": [10, 28],
+    "water": "MODERATE",
     "feed": "LIGHT",
-    "salt": "SENSITIVE",
-    "note": "Shallow roots: don't let them dry out",
+    "salt": "MODERATE",
+    "note": "Tough and shade-tolerant, but an environmental weed in parts of Australia: keep it trimmed, off trees and away from bushland",
+    "aliases": ["english ivy", "common ivy", "hedera", "hedera helix"],
     "targets": {
-      "moisture": [30, 50],
+      "moisture": [20, 40],
       "ec": [100, 700],
       "n": [20, 60],
       "p": [10, 40],
       "k": [60, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
+      "salinity": [null, 800],
+      "tds": [null, 1000]
     }
   },
   {
-    "name": "Camellia",
-    "category": "Ornamentals",
-    "ph": [5.0, 6.5],
-    "temp": [12, 24],
-    "water": "MOIST",
-    "feed": "LIGHT",
-    "salt": "SENSITIVE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Gardenia",
-    "category": "Ornamentals",
-    "ph": [5.0, 6.0],
-    "temp": [16, 28],
+    "name": "Kale",
+    "category": "Vegetables",
+    "ph": [6.0, 7.5],
+    "temp": [8, 24],
     "water": "MOIST",
     "feed": "MEDIUM",
-    "salt": "SENSITIVE",
-    "note": "Yellow leaves often mean the pH is too high",
+    "salt": "MODERATE",
+    "aliases": ["cavolo nero"],
     "targets": {
       "moisture": [30, 50],
       "ec": [300, 1200],
       "n": [40, 120],
       "p": [20, 60],
       "k": [100, 250],
-      "salinity": [null, 400],
-      "tds": [null, 500]
-    }
-  },
-  {
-    "name": "Hibiscus",
-    "category": "Ornamentals",
-    "ph": [6.0, 7.0],
-    "temp": [18, 30],
-    "water": "MOIST",
-    "feed": "HEAVY",
-    "salt": "MODERATE",
-    "targets": {
-      "moisture": [30, 50],
-      "ec": [500, 1800],
-      "n": [80, 200],
-      "p": [30, 100],
-      "k": [150, 350],
       "salinity": [null, 800],
       "tds": [null, 1000]
     }
   },
   {
-    "name": "Frangipani",
-    "category": "Ornamentals",
-    "ph": [6.0, 7.0],
-    "temp": [18, 32],
+    "name": "Kangaroo paw",
+    "category": "Australian natives",
+    "ph": [5.5, 6.5],
+    "temp": [12, 30],
     "water": "DRY",
-    "feed": "LIGHT",
+    "feed": "LOW_P",
     "salt": "MODERATE",
-    "note": "Keep dry over winter",
     "targets": {
       "moisture": [10, 25],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
+      "ec": [50, 500],
+      "n": [10, 50],
+      "p": [null, 10],
+      "k": [50, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Kikuyu",
+    "category": "Lawns",
+    "ph": [5.5, 7.5],
+    "temp": [18, 32],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
       "salinity": [null, 800],
       "tds": [null, 1000]
     }
@@ -1474,10 +940,83 @@
     }
   },
   {
-    "name": "Agapanthus",
-    "category": "Ornamentals",
+    "name": "Leek",
+    "category": "Vegetables",
     "ph": [6.0, 7.5],
-    "temp": [10, 30],
+    "temp": [10, 24],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Lemongrass",
+    "category": "Herbs",
+    "ph": [5.5, 7.0],
+    "temp": [20, 32],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Lettuce",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [10, 22],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "note": "Bolts in hot soil",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Lilly pilly",
+    "category": "Australian natives",
+    "ph": [5.5, 7.0],
+    "temp": [14, 30],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Lomandra",
+    "category": "Australian natives",
+    "ph": [5.5, 8.0],
+    "temp": [10, 32],
     "water": "DRY",
     "feed": "LIGHT",
     "salt": "TOLERANT",
@@ -1492,109 +1031,29 @@
     }
   },
   {
-    "name": "Succulents and cacti",
-    "category": "Ornamentals",
-    "ph": [6.0, 7.5],
-    "temp": [15, 32],
-    "water": "VERY_DRY",
-    "feed": "LIGHT",
-    "salt": "TOLERANT",
-    "note": "Let the soil dry right out between waterings",
-    "aliases": ["cactus", "aloe", "jade"],
-    "targets": {
-      "moisture": [5.0, 15],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Ivy",
-    "category": "Ornamentals",
-    "ph": [6.0, 7.5],
-    "temp": [10, 28],
+    "name": "Macadamia",
+    "category": "Fruit and nuts",
+    "ph": [5.0, 6.5],
+    "temp": [18, 28],
     "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "note": "Tough and shade-tolerant, but an environmental weed in parts of Australia: keep it trimmed, off trees and away from bushland",
-    "aliases": ["english ivy", "common ivy", "hedera", "hedera helix"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Variegated ivy",
-    "category": "Ornamentals",
-    "ph": [6.0, 7.5],
-    "temp": [10, 28],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "MODERATE",
-    "note": "Same soil as plain ivy, but give it bright indirect light to keep the markings, and cut out any plain green shoots before they take over",
-    "aliases": ["variegated english ivy", "glacier ivy", "goldchild", "gloire de marengo", "hedera variegata", "canary island ivy", "algerian ivy"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 800],
-      "tds": [null, 1000]
-    }
-  },
-  {
-    "name": "Begonia",
-    "category": "Ornamentals",
-    "ph": [5.5, 6.5],
-    "temp": [16, 26],
-    "water": "MODERATE",
-    "feed": "LIGHT",
+    "feed": "LOW_P",
     "salt": "SENSITIVE",
-    "note": "Keep evenly moist but never soggy: rot is the usual killer. Tuberous begonias die back in winter, so keep their soil almost dry until spring",
-    "aliases": ["wax begonia", "bedding begonia", "tuberous begonia", "rex begonia", "angel wing begonia", "cane begonia", "dragon wing begonia"],
+    "note": "Proteaceae: avoid high-phosphorus fertiliser",
     "targets": {
       "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
+      "ec": [50, 500],
+      "n": [10, 50],
+      "p": [null, 10],
+      "k": [50, 150],
       "salinity": [null, 400],
       "tds": [null, 500]
     }
   },
   {
-    "name": "Couch",
-    "category": "Lawns",
+    "name": "Mango",
+    "category": "Fruit and nuts",
     "ph": [5.5, 7.0],
-    "temp": [18, 32],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "TOLERANT",
-    "aliases": ["bermuda grass"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Kikuyu",
-    "category": "Lawns",
-    "ph": [5.5, 7.5],
-    "temp": [18, 32],
+    "temp": [22, 32],
     "water": "MODERATE",
     "feed": "MEDIUM",
     "salt": "MODERATE",
@@ -1609,53 +1068,15 @@
     }
   },
   {
-    "name": "Buffalo",
-    "category": "Lawns",
-    "ph": [6.0, 7.5],
-    "temp": [16, 32],
-    "water": "MODERATE",
-    "feed": "MEDIUM",
-    "salt": "TOLERANT",
-    "aliases": ["sir walter"],
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Zoysia",
-    "category": "Lawns",
-    "ph": [6.0, 7.5],
-    "temp": [18, 32],
-    "water": "MODERATE",
-    "feed": "LIGHT",
-    "salt": "TOLERANT",
-    "targets": {
-      "moisture": [20, 40],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
-      "salinity": [null, 1600],
-      "tds": [null, 2000]
-    }
-  },
-  {
-    "name": "Tall fescue",
-    "category": "Lawns",
-    "ph": [5.5, 7.0],
-    "temp": [10, 24],
-    "water": "MODERATE",
+    "name": "Mint",
+    "category": "Herbs",
+    "ph": [6.0, 7.0],
+    "temp": [12, 26],
+    "water": "WET",
     "feed": "MEDIUM",
     "salt": "MODERATE",
-    "note": "Cool-season grass",
     "targets": {
-      "moisture": [20, 40],
+      "moisture": [40, 60],
       "ec": [300, 1200],
       "n": [40, 120],
       "p": [20, 60],
@@ -1668,6 +1089,136 @@
     "name": "Monstera",
     "category": "Indoor plants",
     "ph": [5.5, 7.0],
+    "temp": [18, 30],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Mulberry",
+    "category": "Fruit and nuts",
+    "ph": [6.0, 7.5],
+    "temp": [12, 30],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "note": "Drought-hardy once established, but water steadily while fruit is forming to stop it dropping",
+    "aliases": ["mulberries", "morus", "black mulberry", "white mulberry", "dwarf mulberry"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Native violet",
+    "category": "Australian natives",
+    "ph": [5.5, 7.0],
+    "temp": [10, 26],
+    "water": "MOIST",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Olive",
+    "category": "Fruit and nuts",
+    "ph": [6.5, 8.0],
+    "temp": [15, 30],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "TOLERANT",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Onion",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [10, 25],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "stages": "BULB",
+    "dryOff": true,
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Oregano",
+    "category": "Herbs",
+    "ph": [6.0, 8.0],
+    "temp": [15, 30],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Parsley",
+    "category": "Herbs",
+    "ph": [6.0, 7.0],
+    "temp": [10, 25],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Passionfruit",
+    "category": "Fruit and nuts",
+    "ph": [6.0, 7.0],
     "temp": [18, 30],
     "water": "MODERATE",
     "feed": "MEDIUM",
@@ -1703,22 +1254,46 @@
     }
   },
   {
-    "name": "Fiddle leaf fig",
-    "category": "Indoor plants",
-    "ph": [6.0, 7.0],
-    "temp": [18, 28],
+    "name": "Peas",
+    "category": "Vegetables",
+    "ph": [6.0, 7.5],
+    "temp": [10, 22],
     "water": "MODERATE",
-    "feed": "MEDIUM",
+    "feed": "LIGHT",
     "salt": "SENSITIVE",
-    "note": "Dislikes soggy soil",
+    "stages": "FRUITING",
+    "germ": [10, 24],
+    "note": "Fixes its own nitrogen, so go easy on N",
+    "aliases": ["snow peas", "sugar snap"],
     "targets": {
       "moisture": [20, 40],
-      "ec": [300, 1200],
-      "n": [40, 120],
-      "p": [20, 60],
-      "k": [100, 250],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
       "salinity": [null, 400],
       "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Potato",
+    "category": "Vegetables",
+    "ph": [5.0, 6.5],
+    "temp": [12, 24],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "stages": "ROOT",
+    "dryOff": true,
+    "note": "Lower pH helps prevent common scab",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
     }
   },
   {
@@ -1738,6 +1313,155 @@
       "k": [60, 150],
       "salinity": [null, 400],
       "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Pumpkin",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [18, 30],
+    "water": "MODERATE",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "stages": "FRUITING",
+    "germ": [21, 32],
+    "dryOff": true,
+    "aliases": ["butternut", "squash"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Radish",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [8, 22],
+    "water": "MODERATE",
+    "feed": "LIGHT",
+    "salt": "SENSITIVE",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Raspberry",
+    "category": "Fruit and nuts",
+    "ph": [5.5, 6.5],
+    "temp": [10, 24],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Rhubarb",
+    "category": "Vegetables",
+    "ph": [5.5, 7.0],
+    "temp": [8, 24],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Rose",
+    "category": "Ornamentals",
+    "ph": [6.0, 7.0],
+    "temp": [15, 28],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Rosemary",
+    "category": "Herbs",
+    "ph": [6.0, 7.5],
+    "temp": [15, 30],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Sage",
+    "category": "Herbs",
+    "ph": [6.0, 7.5],
+    "temp": [15, 28],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Silverbeet",
+    "category": "Vegetables",
+    "ph": [6.0, 7.5],
+    "temp": [10, 25],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "TOLERANT",
+    "aliases": ["chard", "swiss chard", "spinach beet"],
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
     }
   },
   {
@@ -1761,41 +1485,317 @@
     }
   },
   {
-    "name": "Boston fern",
-    "category": "Indoor plants",
-    "ph": [5.0, 6.5],
-    "temp": [16, 26],
+    "name": "Spinach",
+    "category": "Vegetables",
+    "ph": [6.5, 7.5],
+    "temp": [8, 22],
     "water": "MOIST",
-    "feed": "LIGHT",
-    "salt": "SENSITIVE",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
     "targets": {
       "moisture": [30, 50],
-      "ec": [100, 700],
-      "n": [20, 60],
-      "p": [10, 40],
-      "k": [60, 150],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Spring onion (scallion)",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [10, 25],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "note": "Shallow roots: keep the top few cm moist",
+    "aliases": ["shallot", "shallots", "green onion", "scallion"],
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
       "salinity": [null, 400],
       "tds": [null, 500]
     }
   },
   {
-    "name": "Chinese evergreen",
-    "category": "Indoor plants",
-    "ph": [5.6, 6.5],
-    "temp": [18, 29],
+    "name": "Stone fruit (peach, plum)",
+    "category": "Fruit and nuts",
+    "ph": [6.0, 7.0],
+    "temp": [12, 26],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "aliases": ["nectarine", "apricot", "cherry"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Strawberry",
+    "category": "Fruit and nuts",
+    "ph": [5.5, 6.5],
+    "temp": [12, 24],
+    "water": "MOIST",
+    "feed": "MEDIUM",
+    "salt": "SENSITIVE",
+    "stages": "FRUITING",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 400],
+      "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Succulents and cacti",
+    "category": "Ornamentals",
+    "ph": [6.0, 7.5],
+    "temp": [15, 32],
+    "water": "VERY_DRY",
+    "feed": "LIGHT",
+    "salt": "TOLERANT",
+    "note": "Let the soil dry right out between waterings",
+    "aliases": ["cactus", "aloe", "jade"],
+    "targets": {
+      "moisture": [5.0, 15],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Sweet corn",
+    "category": "Vegetables",
+    "ph": [5.8, 6.8],
+    "temp": [16, 30],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "stages": "FRUITING",
+    "germ": [16, 32],
+    "aliases": ["corn", "maize"],
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Sweet potato",
+    "category": "Vegetables",
+    "ph": [5.5, 6.5],
+    "temp": [21, 32],
     "water": "MODERATE",
     "feed": "LIGHT",
-    "salt": "SENSITIVE",
-    "note": "Let the top few cm dry between waterings and keep it above 15 °C. Brown leaf tips usually mean salt build-up: flush the pot with plenty of water",
-    "aliases": ["aglaonema", "red aglaonema", "silver bay", "maria aglaonema", "siam aurora"],
+    "salt": "MODERATE",
+    "stages": "ROOT",
+    "dryOff": true,
+    "note": "Too much nitrogen gives leaves, not tubers",
+    "aliases": ["kumara", "yam"],
     "targets": {
       "moisture": [20, 40],
       "ec": [100, 700],
       "n": [20, 60],
       "p": [10, 40],
       "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Tall fescue",
+    "category": "Lawns",
+    "ph": [5.5, 7.0],
+    "temp": [10, 24],
+    "water": "MODERATE",
+    "feed": "MEDIUM",
+    "salt": "MODERATE",
+    "note": "Cool-season grass",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [300, 1200],
+      "n": [40, 120],
+      "p": [20, 60],
+      "k": [100, 250],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Thyme",
+    "category": "Herbs",
+    "ph": [6.0, 8.0],
+    "temp": [15, 30],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Tomato",
+    "category": "Vegetables",
+    "ph": [6.0, 6.8],
+    "temp": [18, 30],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "stages": "FRUITING",
+    "germ": [20, 30],
+    "note": "Keep moisture even to avoid blossom end rot",
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Variegated ivy",
+    "category": "Ornamentals",
+    "ph": [6.0, 7.5],
+    "temp": [10, 28],
+    "water": "MODERATE",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "note": "Same soil as plain ivy, but give it bright indirect light to keep the markings, and cut out any plain green shoots before they take over",
+    "aliases": ["variegated english ivy", "glacier ivy", "goldchild", "gloire de marengo", "hedera variegata", "canary island ivy", "algerian ivy"],
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Waratah",
+    "category": "Australian natives",
+    "ph": [5.0, 6.0],
+    "temp": [10, 25],
+    "water": "MODERATE",
+    "feed": "LOW_P",
+    "salt": "SENSITIVE",
+    "note": "Needs excellent drainage; low-P fertiliser only",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [50, 500],
+      "n": [10, 50],
+      "p": [null, 10],
+      "k": [50, 150],
       "salinity": [null, 400],
       "tds": [null, 500]
+    }
+  },
+  {
+    "name": "Wattle (Acacia)",
+    "category": "Australian natives",
+    "ph": [5.5, 7.5],
+    "temp": [12, 32],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "MODERATE",
+    "note": "Fixes its own nitrogen",
+    "aliases": ["acacia"],
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
+    }
+  },
+  {
+    "name": "Westringia",
+    "category": "Australian natives",
+    "ph": [6.0, 8.0],
+    "temp": [10, 32],
+    "water": "DRY",
+    "feed": "LIGHT",
+    "salt": "TOLERANT",
+    "note": "Good in coastal gardens",
+    "targets": {
+      "moisture": [10, 25],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Zoysia",
+    "category": "Lawns",
+    "ph": [6.0, 7.5],
+    "temp": [18, 32],
+    "water": "MODERATE",
+    "feed": "LIGHT",
+    "salt": "TOLERANT",
+    "targets": {
+      "moisture": [20, 40],
+      "ec": [100, 700],
+      "n": [20, 60],
+      "p": [10, 40],
+      "k": [60, 150],
+      "salinity": [null, 1600],
+      "tds": [null, 2000]
+    }
+  },
+  {
+    "name": "Zucchini and squash",
+    "category": "Vegetables",
+    "ph": [6.0, 7.0],
+    "temp": [18, 30],
+    "water": "MOIST",
+    "feed": "HEAVY",
+    "salt": "MODERATE",
+    "stages": "FRUITING",
+    "germ": [21, 32],
+    "aliases": ["courgette", "marrow", "squash"],
+    "targets": {
+      "moisture": [30, 50],
+      "ec": [500, 1800],
+      "n": [80, 200],
+      "p": [30, 100],
+      "k": [150, 350],
+      "salinity": [null, 800],
+      "tds": [null, 1000]
     }
   }
 ]
